@@ -27,6 +27,7 @@ REQUIRED = [
     "README.md", "SUBMISSION.md", "SUBMISSION_FORM.md", "PRESENTATION.md",
     "PRESENTATION.pdf", "DEMO_SCRIPT.md", "NARRATION.md", "demo.html",
     "KB_CHECKLISTS.md", "demo.py", "record_demo.py", "check_narration.py",
+    "CF_MAPPING.md", "model_eval.py", "demo.mp4", "demo.srt", "LICENSE",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
                "SUBMISSION_FORM.md"]
@@ -97,8 +98,16 @@ def main() -> int:
           f"~{round(bench['mean_full_context_tokens'])} tokens, {len(REQUIRED)} artifacts "
           "present, no secrets/stale claims, demo self-contained, "
           "narration fits <5:00.")
-    print("Still human-gated: publish repo + license, host demo.html, "
-          "finalize/upload video, fill + confirm HackerEarth form "
+    form = (ROOT / "SUBMISSION_FORM.md").read_text(encoding="utf-8")
+    for link in ["https://github.com/114514xzx/upsolve-memory",
+                 "https://114514xzx.github.io/upsolve-memory/demo.html",
+                 "demo.mp4"]:
+        if link not in form:
+            failures.append(f"SUBMISSION_FORM.md missing live link: {link}")
+    if failures:
+        print("NOT READY (links):", failures); return 1
+    print("Live links present in SUBMISSION_FORM.md (repo/demo/video).")
+    print("Still human-gated: fill + confirm HackerEarth form "
           "(internal target 2027-01-16 evening Beijing).")
     return 0
 

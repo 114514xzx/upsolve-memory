@@ -14,6 +14,10 @@ Theme: **01 Coding agents and ADLC — One Memory, Every Coding
 Agent** (also touches 02 Never Solve It Twice and 08 Token
 efficiency, both measured below).
 
+Live: repo https://github.com/114514xzx/upsolve-memory ·
+demo https://114514xzx.github.io/upsolve-memory/demo.html ·
+video `demo.mp4` in repo (2:48, subtitles `demo.srt`).
+
 ## Run (local, no key, no paid model)
 
 ```bash
@@ -69,7 +73,13 @@ recall runs on Meko's server-side hybrid search, verified live below.
   headline numbers.
 - Problems are self-written seed problems modelled on classic
   Codeforces-style pitfalls, not scraped CF statements; 20 families
-  is prototype scale.
+  is prototype scale. 11 families are mapped to real CF problems
+  where the same pitfall decides AC/WA (`CF_MAPPING.md`, ids verified
+  against the official CF API 2026-12-22).
+- Real-model run: `model_eval.py` is the reproducible harness
+  (any OpenAI-compatible endpoint, memory off vs on, same model);
+  no free endpoint was available at build time, so its table is
+  honestly empty — headline numbers do not depend on it.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`

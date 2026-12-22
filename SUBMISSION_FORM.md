@@ -1,7 +1,7 @@
 # HackerEarth submission form — ready-to-paste draft
 
-Prepared 2026-12-22, **not submitted**. Fill only after the repo is
-published and the video/demo links exist; final submit needs the
+Prepared 2026-12-22, **not submitted**. Repo/demo/video are live;
+final submit needs the
 user's confirmation (internal target: evening of 2027-01-16 Beijing).
 Run `python3 check_submission.py` before pasting — it verifies these
 numbers still match a fresh benchmark run.
@@ -78,11 +78,11 @@ Python (stdlib only), Meko MCP (Meko Cloud free tier), multi-agent,
 shared memory, competitive programming, MCP client. Any model can sit
 on top; no paid model is required to run the demo.
 
-## Links (fill at submission time)
+## Links
 
-- Public repo: _pending user confirmation to publish_
-- Demo Link: _host `demo.html` once the repo exists; verify logged-out_
-- Demo video (<5:00): _draft exists locally; finalize + upload_
+- Public repo: https://github.com/114514xzx/upsolve-memory
+- Demo Link: https://114514xzx.github.io/upsolve-memory/demo.html
+- Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (2:48, animated; subtitles `demo.srt`)
 - Presentation: `PRESENTATION.pdf` (11 slides, in repo)
 
 ## Setup (for judges)
