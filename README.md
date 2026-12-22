@@ -76,10 +76,13 @@ recall runs on Meko's server-side hybrid search, verified live below.
   is prototype scale. 11 families are mapped to real CF problems
   where the same pitfall decides AC/WA (`CF_MAPPING.md`, ids verified
   against the official CF API 2026-12-22).
-- Real-model run: `model_eval.py` is the reproducible harness
-  (any OpenAI-compatible endpoint, memory off vs on, same model);
-  no free endpoint was available at build time, so its table is
-  honestly empty — headline numbers do not depend on it.
+- Real-model run (2026-12-22, OpenRouter free tier, $0,
+  `model_eval_results.json`): Nemotron 3 Ultra solved 5/5 transfer
+  problems with memory off and 5/5 on — a frontier model leaves no
+  headroom at seed scale. LFM3-1.7B partial run: 7/8 off vs 6/8 on
+  before the free daily cap (50 req/day) stopped the run; small-model
+  delta is noise-level so far and the full 20-family run is pending
+  the next reset. Headline numbers do not depend on either run.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`

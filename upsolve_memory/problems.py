@@ -1027,18 +1027,28 @@ KB_DOCS = [
 def run_tests(problem: Problem, code: str) -> list[dict]:
     """Execute candidate code against the problem's tests."""
     namespace: dict = {}
-    safe = {"sorted": sorted, "max": max, "min": min, "len": len,
-            "range": range, "list": list, "abs": abs, "sum": sum,
-            "enumerate": enumerate, "int": int, "float": float,
-            "set": set, "dict": dict, "True": True, "False": False}
-    exec(code, {"__builtins__": safe}, namespace)  # seed code only
-    solve = namespace["solve"]
+    import builtins as _b
+    safe = {k: getattr(_b, k) for k in
+            ("sorted max min len range list abs sum enumerate int float "
+             "set dict tuple zip map filter reversed all any pow divmod "
+             "round str bool chr ord isinstance").split()}
+    safe.update({"True": True, "False": False, "None": None,
+                 "__import__": __import__})
+    try:
+        exec(code, {"__builtins__": safe}, namespace)
+        solve = namespace["solve"]
+    except Exception as e:  # model code may not even define solve
+        return [{"args": a, "expected": x, "got": f"error: {e}",
+                 "passed": False} for a, x in problem.tests]
     results = []
     for args, expected in problem.tests:
         # Deep-copy list/tuple args so a mutating solution can't corrupt tests.
         copied = tuple([list(x) if isinstance(x, tuple) else x for x in a]
                        if isinstance(a, tuple) else a for a in args)
-        got = solve(*copied)
+        try:
+            got = solve(*copied)
+        except Exception as e:
+            got = f"error: {e}"
         results.append({"args": args, "expected": expected, "got": got,
                         "passed": got == expected})
     return results

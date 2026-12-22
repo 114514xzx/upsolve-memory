@@ -57,8 +57,11 @@ class ModelBackedSolver(Solver):
         self.code_generator = code_generator
 
     def build_prompt(self, problem: Problem, recalled) -> str:
+        sig = problem.guarded_code.splitlines()[0]
+        ex_args, ex_out = problem.tests[0]
         lines = [f"Problem: {problem.title}", problem.statement,
-                 "Write a Python function solve(...) only."]
+                 f"Write exactly this function: {sig}",
+                 f"Example: solve{ex_args} == {ex_out!r}"]
         if recalled:
             lines.append("Shared lessons from your team's memory:")
             lines += [f"- {m.text}" for m in recalled]
