@@ -1,0 +1,133 @@
+"""Three agents sharing one datapack: Solver, Reviewer, Coach.
+
+Deterministic on purpose: the demo must run with no paid model and no
+API key.  A model-backed solver can later replace `Solver.attempt`'s
+code choice; the memory contract around it stays the same.
+"""
+from __future__ import annotations
+
+from .memory_store import LocalMemoryStore
+from .problems import KB_DOCS, LESSONS, Problem, run_tests
+
+
+class Solver:
+    name = "solver"
+
+    def __init__(self, store: LocalMemoryStore):
+        self.store = store
+
+    def attempt(self, problem: Problem, *, use_memory: bool) -> dict:
+        cid = self.store.conversation_create(f"{self.name}: {problem.title}")
+        recalled = []
+        if use_memory:
+            ctx = self.store.context_search(problem.search_query)
+            recalled = ctx["memories"]
+        guarded = any(problem.family in m.tags for m in recalled)
+        code = problem.guarded_code if guarded else problem.naive_code
+        reasoning = ("Recalled shared lesson: " + recalled[0].text
+                     if guarded else
+                     "No shared memory consulted; writing first version.")
+        self.store.conversation_add_message(cid, self.name, code,
+                                            reasoning=reasoning)
+        results = run_tests(problem, code)
+        passed = all(r["passed"] for r in results)
+        self.store.artifact_put(
+            f"solution/{problem.id}/{'memory' if use_memory else 'fresh'}.py",
+            code)
+        return {"problem": problem.id, "used_memory": use_memory,
+                "recalled": [m.text for m in recalled],
+                "passed": passed, "results": results}
+
+
+class ModelBackedSolver(Solver):
+    """Solver variant where a model writes the code.
+
+    `code_generator` is any callable prompt -> code string (an LLM
+    client in production, a stub in tests). The memory contract is
+    identical to the deterministic Solver: recall first, put the
+    recalled lessons in the prompt, record trace + artifact. With no
+    generator configured it falls back to the deterministic choice,
+    so the demo still runs with no paid model.
+    """
+
+    name = "model-solver"
+
+    def __init__(self, store, code_generator=None):
+        super().__init__(store)
+        self.code_generator = code_generator
+
+    def build_prompt(self, problem: Problem, recalled) -> str:
+        lines = [f"Problem: {problem.title}", problem.statement,
+                 "Write a Python function solve(...) only."]
+        if recalled:
+            lines.append("Shared lessons from your team's memory:")
+            lines += [f"- {m.text}" for m in recalled]
+        return "\n".join(lines)
+
+    def attempt(self, problem: Problem, *, use_memory: bool) -> dict:
+        if self.code_generator is None:
+            return super().attempt(problem, use_memory=use_memory)
+        cid = self.store.conversation_create(f"{self.name}: {problem.title}")
+        recalled = (self.store.context_search(problem.search_query)["memories"]
+                    if use_memory else [])
+        prompt = self.build_prompt(problem, recalled)
+        code = self.code_generator(prompt)
+        self.store.conversation_add_message(
+            cid, self.name, code,
+            reasoning=("Prompt carried %d recalled lesson(s)." % len(recalled)))
+        results = run_tests(problem, code)
+        self.store.artifact_put(
+            f"solution/{problem.id}/model-{'memory' if use_memory else 'fresh'}.py",
+            code)
+        return {"problem": problem.id, "used_memory": use_memory,
+                "recalled": [m.text for m in recalled], "prompt": prompt,
+                "passed": all(r["passed"] for r in results),
+                "results": results}
+
+
+class Reviewer:
+    name = "reviewer"
+
+    def __init__(self, store: LocalMemoryStore):
+        self.store = store
+
+    def review_failure(self, problem: Problem, attempt: dict) -> int:
+        """Turn a failed attempt into a promoted shared lesson."""
+        failed = [r for r in attempt["results"] if not r["passed"]]
+        assert failed, "reviewer only runs on failures"
+        cid = self.store.conversation_create(f"{self.name}: {problem.title}")
+        note = (f"Failed {problem.id}: {len(failed)} test(s), e.g. "
+                f"expected {failed[0]['expected']}, got {failed[0]['got']}.")
+        self.store.conversation_add_message(
+            cid, self.name, note,
+            reasoning="Root cause is a family-level edge case, not a typo; "
+                      "promote it so every agent inherits the fix.")
+        mid = self.store.memory_add(LESSONS[problem.family],
+                                    tags=(problem.family,),
+                                    owner=self.name)
+        self.store.memory_promote(mid)
+        return mid
+
+
+class Coach:
+    name = "coach"
+
+    def __init__(self, store: LocalMemoryStore):
+        self.store = store
+
+    def upsolve_plan(self) -> list[str]:
+        plan = []
+        seen = set()
+        for m in self.store.memories:
+            if m.shared and m.tags[0] not in seen:
+                seen.add(m.tags[0])
+                plan.append(f"Weak tag {m.tags[0]}: queue 2 same-family "
+                            f"problems this week. Lesson: {m.text}")
+        for doc in self.store.knowledgebase_search("upsolve routine"):
+            plan.append(f"Routine ({doc['title']}): {doc['body']}")
+        return plan
+
+
+def seed_knowledge(store: LocalMemoryStore) -> None:
+    for title, body in KB_DOCS:
+        store.knowledgebase_upload_document(title, body)

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upsolve Memory — ContextCon demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto;
+         max-width: 1100px; padding: 0 1rem; line-height: 1.5;
+         color: #f2f5f9; background: #0b1220; }
+  .bar-row { display:flex; align-items:center; gap:.75rem; margin:.35rem 0; }
+  .bar-label { width:11rem; color:#9fb0c3; font-size:.9rem; }
+  .bar-track { flex:1; background:#16233a; border-radius:6px; height:1.1rem; }
+  .bar { height:100%; border-radius:6px; }
+  .bar-off { background:#f87171; } .bar-on { background:#2dd4bf; }
+  a { color:#2dd4bf; }
+  h1 { margin-bottom: .2rem; }
+  .tagline { font-size: 1.15rem; color: #9fb0c3; }
+  .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+  .card { background: #16233a; border: 1px solid #24365a; border-radius: 12px;
+           padding: 1rem 1.25rem; min-width: 180px; flex: 1; }
+  .card .big { font-size: 1.9rem; font-weight: 700; }
+  .card .label { color: #9fb0c3; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; background: #111c30;
+           font-size: .92rem; }
+  th, td { border: 1px solid #24365a; padding: .5rem .6rem;
+            text-align: left; vertical-align: top; }
+  th { background: #16233a; }
+  .fail { color: #f87171; font-weight: 700; }
+  .pass { color: #2dd4bf; font-weight: 700; }
+  code { background: #16233a; padding: .1rem .3rem; border-radius: 4px; }
+  pre { background: #111c30; color: #e8e8f0; padding: 1rem;
+         border-radius: 12px; overflow-x: auto; }
+  footer { color: #9fb0c3; font-size: .9rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>Upsolve Memory</h1>
+<p class="tagline">One agent's failure becomes every agent's advantage.
+Three agents — Solver, Reviewer, Coach — share one Meko datapack, so a
+mistake made once is never repeated.</p>
+
+<div class="cards">
+  <div class="card"><div class="big">0% &rarr; 100%</div>
+    <div class="label">transfer pass rate, memory off &rarr; on (20 families)</div></div>
+  <div class="card"><div class="big">100%</div>
+    <div class="label">recall precision (right family's lesson)</div></div>
+  <div class="card"><div class="big">~145 vs ~1718</div>
+    <div class="label">retrieved slice vs full datapack tokens
+    (91.6% saved)</div></div>
+  <div class="card"><div class="big">20 lessons</div>
+    <div class="label">80 decision traces ·
+    60 artifacts · 21-item Coach plan</div></div>
+  <div class="card"><div class="big">20/20 closed</div>
+    <div class="label">self-learning loop: weak searches before the
+    lesson &rarr; verified hits after promote
+    (100% verify hit rate)</div></div>
+</div>
+
+<h2>Memory off vs on</h2>
+<div class="bar-row"><div class="bar-label">Transfer, memory off</div>
+  <div class="bar-track"><div class="bar bar-off" style="width:0%"></div></div>
+  <div>0/20</div></div>
+<div class="bar-row"><div class="bar-label">Transfer, memory on</div>
+  <div class="bar-track"><div class="bar bar-on" style="width:100%"></div></div>
+  <div>20/20</div></div>
+<div class="bar-row"><div class="bar-label">Self-learning verify</div>
+  <div class="bar-track"><div class="bar bar-on" style="width:100%"></div></div>
+  <div>20/20</div></div>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>Solver</strong> attempts a problem and fails an edge case.</li>
+  <li><strong>Reviewer</strong> extracts the root cause and
+      <code>memory_promote</code>s it to shared collective memory.</li>
+  <li>A brand-new <strong>Solver</strong> recalls the lesson via
+      <code>knowledgebase_search</code> (promoted lessons live in the
+      datapack knowledge base) and passes the transfer problem.</li>
+  <li><strong>Coach</strong> queues upsolve practice by weak tag from
+      the shared lessons and structured attempt statistics.</li>
+</ol>
+
+<h2>Controlled experiment: 20 mistake families</h2>
+<p>Fresh datapack per family. Training pass rate
+0%; transfer 0/20
+with memory off vs 20/20 with memory on.
+Failed attempts: 40
+total, 0 with memory on. Token figures are a local chars/4 estimate.</p>
+<table>
+<tr><th>Family</th><th>Training problem</th><th>Transfer problem</th>
+<th>Memory off</th><th>Memory on</th><th>Slice tokens</th>
+<th>Promoted lesson</th></tr>
+<tr><td><code>inclusive_endpoints</code></td><td>Merge overlapping intervals</td><td>Insert an interval</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~151</td><td>Inclusive interval endpoints: intervals that touch at an endpoint overlap, so the merge test must be start &lt;= last_end, not &lt;. Always add a touching-endpoint test case before submitting.</td></tr><tr><td><code>binary_search_boundary</code></td><td>First occurrence in sorted array</td><td>First day price reaches target</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~151</td><td>Binary search boundary: returning any equal mid is wrong when duplicates exist. Use half-open [lo, hi), move hi=mid on a[mid] &gt;= x, and test duplicates plus x above all elements.</td></tr><tr><td><code>prefix_sum_off_by_one</code></td><td>Inclusive range sum</td><td>Total of a contiguous slice</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~123</td><td>Prefix sum off by one: pref[i] sums a[:i], so inclusive a[l..r] is pref[r+1]-pref[l]. Always test l=0 and l=r.</td></tr><tr><td><code>dp_base_case</code></td><td>Climbing stairs</td><td>Tile a 2xn board</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~122</td><td>DP base case: the empty state usually counts as one way (dp[0]=1); forgetting it corrupts every later state. Always test n=0 and n=2.</td></tr><tr><td><code>knapsack_item_reuse</code></td><td>0/1 knapsack</td><td>Pick items within budget</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~139</td><td>0/1 knapsack item reuse: forward capacity iteration reuses the same item unlimited times. Iterate capacity in reverse for 0/1; forward is only for unbounded knapsack.</td></tr><tr><td><code>greedy_sort_by_end</code></td><td>Maximum non-overlapping activities</td><td>Maximum meetings in one room</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~153</td><td>Greedy activity selection: sort by finish/end time, not start time; an early-starting long activity blocks everything after it. Always test one long activity against two short ones.</td></tr><tr><td><code>bfs_visited_on_enqueue</code></td><td>Distinct nodes within k hops</td><td>Towns reachable within k roads</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~152</td><td>BFS visited timing: mark nodes visited when they are enqueued, not when dequeued, or the same node enters the queue through two parents and gets counted twice. Test a diamond graph.</td></tr><tr><td><code>two_sum_self_pairing</code></td><td>Two distinct elements sum to target</td><td>Two items exactly spend the budget</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~150</td><td>Two-sum self pairing: check the complement before inserting the current element, so an element never pairs with itself when target == 2*v. Test a single half-target element and a duplicated half-target pair.</td></tr><tr><td><code>sliding_window_shrink</code></td><td>Longest subarray with sum at most k</td><td>Longest streak within a spending budget</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~184</td><td>Sliding window shrink: when the window breaks the constraint, shrink from the left while it is violated instead of resetting the window; resetting throws away a still-valid suffix. Test an optimum that starts inside the previous window.</td></tr><tr><td><code>dijkstra_visited_on_push</code></td><td>Shortest path in a weighted graph</td><td>Cheapest route between cities</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~165</td><td>Dijkstra stale entries: first discovery is not the shortest path. Relax whenever a shorter distance appears and skip stale queue entries whose distance exceeds the recorded best. Test a long direct edge against a short two-hop path.</td></tr><tr><td><code>negative_modulo_wrap</code></td><td>Position on a circular track</td><td>Hour after a time shift</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~139</td><td>Negative modulo wrap: C-style remainder keeps the sign of the dividend, so circular indices can go negative. Wrap with a true modulo into 0..n-1 and test moving backwards past zero.</td></tr><tr><td><code>float_tolerance_equality</code></td><td>Do the prices add up to the target?</td><td>Do the measurements hit the total?</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~132</td><td>Float tolerance equality: binary floats make 0.1+0.2 != 0.3, so never compare computed floats with ==. Compare abs(a-b) &lt;= 1e-9 and test tenths that should sum exactly.</td></tr><tr><td><code>monotonic_stack_next_greater</code></td><td>Next greater element for each position</td><td>Next warmer temperature</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~170</td><td>Monotonic stack next greater: the answer is the first greater element anywhere to the right, not the immediate neighbour. Keep unresolved indices on a decreasing stack and resolve them when a larger value arrives; test equal values (not strictly greater) and a late spike.</td></tr><tr><td><code>heap_kth_index</code></td><td>K-th largest element (1-indexed k)</td><td>K-th highest score</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~135</td><td>K-th largest indexing: k is 1-indexed in the statement, so the answer is sorted_desc[k-1], and a size-k heap&#x27;s top is the k-th largest. Test k=1 (the maximum) and k=len(a).</td></tr><tr><td><code>anagram_frequency_counts</code></td><td>Are two strings anagrams?</td><td>Is one string a permutation of another?</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~132</td><td>Anagram frequency counts: equal letter sets are not anagrams; multiplicities must match. Count frequencies (or sort) and test aab vs abb, where the sets match but counts do not.</td></tr><tr><td><code>grid_boundary_neighbors</code></td><td>In-bounds neighbours of a grid cell</td><td>Legal moves on a board</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~141</td><td>Grid boundary neighbours: check both bounds, 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols. Checking only the upper bound lets negative indices wrap to the opposite edge. Test all four corners and a 1x1 grid.</td></tr><tr><td><code>dsu_root_finding</code></td><td>Count connected components (DSU)</td><td>How many teams after merges?</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~146</td><td>DSU root finding: parent pointers form trees, so counting distinct parents overcounts components. Always find(x) with path compression before comparing or counting, and union roots, not nodes. Test a chain 0-1-2-3 (one component).</td></tr><tr><td><code>xor_prefix_range</code></td><td>XOR of subarray a[l..r]</td><td>XOR of a segment</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~114</td><td>Prefix xor range: pref[i] is the xor of a[:i], so xor of a[l..r] inclusive is pref[r+1] ^ pref[l]. Using pref[r] drops a[r]. Test l=0, l=r, and a full-range query.</td></tr><tr><td><code>sort_tiebreak_order</code></td><td>Leaderboard order</td><td>Contest ranking with ties</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~147</td><td>Sort tie-break order: a stable sort by score alone keeps input order on ties, which the statement rarely wants. Put every tie-break in the key, e.g. (-score, name). Test equal scores given in reverse name order.</td></tr><tr><td><code>floor_division_negative</code></td><td>Floor division with negatives</td><td>Bucket index for signed values</td><td class='fail'>FAIL</td><td class='pass'>PASS</td><td>~148</td><td>Floor division with negatives: int(a/b) truncates toward zero (C++ semantics), so int(-7/2) is -3, not floor -4. Use a // b for true floor. Test a negative non-multiple and a negative exact multiple.</td></tr>
+</table>
+
+<h2>Run it yourself</h2>
+<pre>python3 demo.py                        # fail -&gt; promote -&gt; pass story
+python3 -m upsolve_memory.benchmark    # memory on/off experiment
+python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
+python3 -m upsolve_memory.selflearning # shortfall -> promote -> verify
+python3 check_narration.py             # video narration timing check
+python3 build_demo_page.py             # regenerate this page
+python3 -m unittest discover -s tests  # tests, no key needed</pre>
+
+<footer>ContextCon: Remember Everything entry. Built with AI assistance
+(Muse), as the rules explicitly allow any model / MCP client. Meko
+Cloud free tier verified live: conversations, decision traces,
+memory add/promote (all 20 lessons, recall verified 8/8 in seed
+round 3), KB upload + search recall, artifacts, token tracking. This page is generated from a fresh local pipeline run.</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+# HackerEarth submission form — ready-to-paste draft
+
+Prepared 2026-12-22, **not submitted**. Fill only after the repo is
+published and the video/demo links exist; final submit needs the
+user's confirmation (internal target: evening of 2027-01-16 Beijing).
+Run `python3 check_submission.py` before pasting — it verifies these
+numbers still match a fresh benchmark run.
+
+## Project title
+
+Upsolve Memory — one agent's failure becomes every agent's advantage
+
+## Tagline (short description)
+
+A competitive-programming review coach where Solver, Reviewer and
+Coach agents share one Meko datapack: failures become promoted shared
+lessons, so the team never solves the same mistake twice.
+
+## Description (long)
+
+Competitive programmers have a routine for not repeating mistakes:
+upsolve — review every failure, tag the root cause, drill the same
+family. Coding agents have no such routine; every fresh session
+relearns the same edge cases the hard way. Upsolve Memory gives that
+routine to a team of three agents sharing one Meko datapack.
+
+- **Solver** attempts a problem and records its decision trace in a
+  conversation.
+- **Reviewer** turns each failure into a root-cause lesson in private
+  memory, then `memory_promote` lifts it into shared collective
+  memory.
+- **Coach** reads the weak tags and queues upsolve practice.
+
+The seed set covers 20 mistake families / 40 problems (interval
+endpoints, binary-search boundary, prefix-sum off-by-one, DP base
+case, knapsack item reuse, greedy sort-by-end, BFS visited timing,
+two-sum self-pairing, sliding-window shrink, Dijkstra stale entries,
+negative modulo, float tolerance, monotonic stack, k-th index,
+anagram counts, grid boundaries, DSU root finding, prefix-xor range,
+sort tie-breaks, floor division with negatives), each with a training
+problem whose naive solution fails, a transfer problem, a root-cause
+lesson and a knowledgebase checklist.
+
+Controlled experiment (fresh datapack per family): training pass 0%,
+transfer 0/20 with memory off → 20/20 with memory on, recall
+precision 100%, retrieved slice ~145 estimated tokens vs ~1,718 for
+the full datapack (91.6% saved). The shared-datapack pipeline keeps
+20 shared lessons, 80 decision traces, 60 artifacts and a 21-item
+Coach plan, plus structured attempt statistics and a self-learning
+loop (20/20 weak searches before the lesson exists, 20/20 closed
+after promote, verify hit rate 100%).
+
+All 20 lessons are added, promoted and recall-verified live on Meko
+Cloud's free tier, and the 20-checklist knowledgebase document is
+uploaded and indexed. A real platform finding shaped the design:
+`memory_promote` moves a lesson out of the private mem0 store into
+the datapack knowledge base, so promoted lessons are recalled with
+`knowledgebase_search` (explicit `datapack_id`), not `memory_search`.
+
+The deterministic core runs locally with no key and no paid model
+(`python3 demo.py`); the same agent interface runs against the local
+store or the real Meko Cloud backend, and a model-backed Solver can
+replace code choice. Built with AI assistance (Muse), as ContextCon
+explicitly allows any model / MCP client.
+
+## How Meko / shared memory is used
+
+Conversations with reasoning traces (decision history), private
+memory → `memory_promote` → shared collective memory (the core
+mechanic), knowledgebase checklists + promoted-lesson recall via
+`knowledgebase_search`, versioned artifacts for solutions, structured
+attempt statistics, and token-usage tracking. The memory on/off
+experiment isolates exactly what shared memory buys: 0/20 → 20/20.
+
+## Tech stack / tags
+
+Python (stdlib only), Meko MCP (Meko Cloud free tier), multi-agent,
+shared memory, competitive programming, MCP client. Any model can sit
+on top; no paid model is required to run the demo.
+
+## Links (fill at submission time)
+
+- Public repo: _pending user confirmation to publish_
+- Demo Link: _host `demo.html` once the repo exists; verify logged-out_
+- Demo video (<5:00): _draft exists locally; finalize + upload_
+- Presentation: `PRESENTATION.pdf` (11 slides, in repo)
+
+## Setup (for judges)
+
+```bash
+python3 demo.py                        # fail -> promote -> pass story
+python3 -m upsolve_memory.benchmark    # memory on/off experiment
+python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
+python3 -m unittest discover -s tests -v   # 27 tests
+python3 check_submission.py            # offline readiness check
+```
+
+No API key, card, or paid model needed for the local run.

@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:04,210
+Every coding agent relearns the same edge cases the hard way.
+
+2
+00:00:04,210 --> 00:00:08,420
+Competitive programmers already know the fix: upsolve — review every failure, tag the root cause, drill the same family.
+
+3
+00:00:08,420 --> 00:00:12,630
+Upsolve Memory gives that routine to a team of agents, sharing one Meko datapack.
+
+4
+00:00:12,630 --> 00:00:16,840
+One agent's failure becomes every agent's advantage.
+
+5
+00:00:16,840 --> 00:00:25,260
+Here is a fresh Solver on Merge Intervals.
+
+6
+00:00:25,260 --> 00:00:33,680
+The intervals are inclusive, so one-two and two-three touch at an endpoint and must merge.
+
+7
+00:00:33,680 --> 00:00:42,100
+The naive code uses a strict less-than, and the test fails: expected one-three, got two separate intervals.
+
+8
+00:00:42,100 --> 00:00:50,520
+The Reviewer agent writes the root cause to its private memory, then memory_promote lifts it into shared collective memory, with the decision trace kept in the conversation.
+
+9
+00:00:50,520 --> 00:00:57,256
+Now a brand-new Solver, no session state, on a different problem: Insert Interval.
+
+10
+00:00:57,256 --> 00:01:03,992
+With memory off, it repeats the exact mistake — that is the amnesia baseline.
+
+11
+00:01:03,992 --> 00:01:10,728
+With memory on, it recalls the promoted lesson before writing code and passes first try.
+
+12
+00:01:10,728 --> 00:01:17,464
+Nothing was carried over in the prompt; the datapack is the memory.
+
+13
+00:01:17,464 --> 00:01:24,200
+And a real Meko finding: promote moves lessons into the datapack knowledge base, so recall runs through knowledgebase_search with an explicit datapack id, not memory_search.
+
+14
+00:01:24,200 --> 00:01:30,936
+This is not one trick.
+
+15
+00:01:30,936 --> 00:01:37,672
+Twenty mistake families, forty seed problems — endpoints, boundaries, prefix sums, DP base cases, knapsack reuse, greedy ordering, BFS timing, and thirteen more on screen.
+
+16
+00:01:37,672 --> 00:01:44,408
+Controlled experiment, fresh datapack per family: training pass zero percent, transfer zero of twenty with memory off, twenty of twenty with memory on, recall precision one hundred percent.
+
+17
+00:01:44,408 --> 00:01:51,144
+The retrieved slice is about one hundred forty-five tokens against about seventeen hundred for the full datapack — ninety-one point six percent saved.
+
+18
+00:01:51,144 --> 00:01:57,880
+The shared pipeline keeps twenty lessons, eighty decision traces, sixty artifacts, and a twenty-one-item Coach queue from the weak tags.
+
+19
+00:01:57,880 --> 00:02:06,300
+Every context part is used: conversations with reasoning traces, private-to-shared memory, knowledgebase checklists, versioned artifacts, structured attempt statistics, and token tracking.
+
+20
+00:02:06,300 --> 00:02:14,720
+All twenty lessons are promoted and recall-verified live on Meko Cloud's free tier.
+
+21
+00:02:14,720 --> 00:02:23,140
+Watch the self-learning replay: twenty of twenty weak searches before the lesson, twenty of twenty closed after promote, same query hits.
+
+22
+00:02:23,140 --> 00:02:31,560
+Any model or MCP client can sit on top; the deterministic core runs with no paid model, and the same interface runs locally and on Cloud.
+
+23
+00:02:31,560 --> 00:02:34,928
+Competitive programmers upsolve after every contest.
+
+24
+00:02:34,928 --> 00:02:38,296
+Upsolve Memory means the team of agents never solves the same mistake twice.
+
+25
+00:02:38,296 --> 00:02:41,664
+Remember everything, repeat nothing.
+
+26
+00:02:41,664 --> 00:02:45,032
+Setup is one command in the repo.
+
+27
+00:02:45,032 --> 00:02:48,400
+Built with AI assistance, as the rules explicitly allow any model and MCP client.
+
