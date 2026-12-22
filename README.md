@@ -1,0 +1,150 @@
+# Upsolve Memory — ContextCon entry
+
+A competitive-programming review coach where three agents share one
+Meko datapack: **Solver** attempts problems, **Reviewer** turns failures
+into promoted shared lessons, **Coach** queues upsolve practice by weak
+tag. One agent's failure becomes every agent's advantage.
+
+Built with AI assistance (Muse), as ContextCon explicitly allows any
+model / MCP client. Registered on HackerEarth 2026-12-21; Meko Cloud
+free account connected (default datapack `meko_default_datapack`, no
+card bound, no paid resources).
+
+Theme: **01 Coding agents and ADLC — One Memory, Every Coding
+Agent** (also touches 02 Never Solve It Twice and 08 Token
+efficiency, both measured below).
+
+## Run (local, no key, no paid model)
+
+```bash
+python3 demo.py                        # fail -> promote -> pass story
+python3 -m upsolve_memory.benchmark    # memory on/off experiment
+python3 -m upsolve_memory.robustness   # recall under noise (below)
+python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
+python3 -m unittest discover -s tests -v   # 27 tests
+```
+
+## Results so far (2026-12-22)
+
+20 mistake families / 40 seed problems (interval endpoints, binary-search
+boundary, prefix-sum off-by-one, DP base case, knapsack item reuse,
+greedy sort-by-end, BFS visited-on-enqueue, two-sum self-pairing,
+sliding-window shrink, Dijkstra stale entries, negative modulo wrap,
+float tolerance equality, monotonic-stack next-greater,
+k-th index, anagram frequency counts, grid boundary neighbours,
+DSU root finding, prefix-xor range, sort tie-break order,
+floor division with negatives).
+Each family: a training problem whose naive solution fails, a transfer
+problem, a root-cause lesson, and a knowledgebase checklist
+(`KB_CHECKLISTS.md`).
+
+Controlled experiment (`benchmark.py`, fresh datapack per family):
+training pass rate 0%, transfer pass rate **0% with memory off → 100%
+with memory on**, recall precision 100%, retrieved slice ~145 estimated
+tokens vs ~1,718 for the full datapack (local chars/4 estimate;
+91.6% saved, 11.9x smaller slice).
+Shared-datapack pipeline: transfer 0/20 memory-off vs 20/20 memory-on,
+20 shared lessons, 80 decision traces, 60 artifacts, 21-item Coach
+plan, a structured-stats leg (`upsolve_memory/stats.py`:
+per-family pass rates, mistake distribution, token savings), and a
+self-learning loop (`upsolve_memory/selflearning.py`, local mirror of
+Meko `selflearning_*`): 20/20 weak searches before the lesson exists,
+20/20 closed after promote, verify hit rate 100%.
+
+Recall robustness (`robustness.py`, the anti-circularity check): the
+headline benchmark isolates families in fresh datapacks, so we also
+run ONE shared datapack with all 20 lessons plus 60 distractor notes.
+Symptom-phrased queries (what a Solver asks after a failed test) rank
+the right lesson **top-1 in 20/20** despite the noise. Raw
+title+statement queries are the honest weak spot of local keyword
+ranking (top-1 45%, top-3 65%) — which is exactly why production
+recall runs on Meko's server-side hybrid search, verified live below.
+
+### Limitations, stated plainly
+
+- The deterministic Solver picks between a naive and a guarded
+  variant; it proves the memory contract (recall → different code →
+  pass), not model coding ability. `ModelBackedSolver` swaps in any
+  model behind the same contract, but no paid model was run for the
+  headline numbers.
+- Problems are self-written seed problems modelled on classic
+  Codeforces-style pitfalls, not scraped CF statements; 20 families
+  is prototype scale.
+- Token counts are a local chars/4 estimate, not provider billing.
+- Structured stats live locally because Meko exposes no raw
+  SQL/Postgres MCP tool (checked via list-tools); `project_stats`
+  and `selflearning_*` are the server-side counterparts.
+
+## Meko Cloud status (verified 2026-12-21/22)
+
+Verified live against the free datapack: `conversation_create`,
+`conversation_add_message` with reasoning traces, `memory_add`,
+`memory_promote`, `artifact_put/get`, `track_token_usage`, and recall.
+
+Key finding: `memory_promote` moves a lesson out of the private mem0
+store into the datapack knowledge base, so promoted lessons are recalled
+with **`knowledgebase_search`** (explicit `datapack_id`), not
+`memory_search`. All 20 family lessons are added and promoted in
+Cloud (seed round 3 completed 2026-12-22: 8 newest lessons
+added+promoted, recall verified 8/8 via `knowledgebase_search`), and
+the 20-checklist `KB_CHECKLISTS.md` is uploaded and indexed;
+`memory_get_all(promoted=true)` is the deterministic fallback.
+
+`cloud_seed.py` did those seeds (presigned-S3 KB upload + status
+polling, lesson add/promote, recall verification within a hard cap of
+10 searches), each round adding only the newest lessons and never
+rewriting ones already in Cloud.
+Structured-stats check (2026-12-21, list-tools only): Meko exposes no
+raw SQL/Postgres tool; the candidates are `project_stats` (project
+totals) and the `selflearning_*` family (search quality), neither
+allowlisted yet, so attempt statistics live in `stats.py` locally.
+
+```bash
+python3 cloud_seed.py                  # guard: refuses re-run
+python3 cloud_seed.py --force --execute  # re-seed (guarded; all 20 already in Cloud)
+```
+
+## How it maps to Meko
+
+`upsolve_memory/memory_store.py` is a local stand-in whose interface
+mirrors the Meko MCP tools; `upsolve_memory/meko_store.py` is the real
+Cloud backend with the same interface, so agent logic does not change
+between local and Cloud runs. Every Cloud call is counted
+(`call_counts`); nothing retries silently, because free-tier quota does
+not renew.
+
+| Prototype | Meko |
+|---|---|
+| `conversation_create/add_message` (+ reasoning) | conversations + decision traces |
+| `memory_add` → `memory_promote` | private memory → shared collective memory (KB) |
+| `knowledgebase_upload_document/search` | knowledgebase checklists + promoted-lesson recall |
+| `artifact_put/get` | versioned artifacts (solutions) |
+| `context_search` | unified slice (KB search first, promoted preload fallback) |
+| slice vs full-context tokens | token-efficiency baseline vs Meko |
+
+## Layout
+
+- `demo.py` — end-to-end story, asserts the fail → learn → pass arc
+- `upsolve_memory/agents.py` — Solver / Reviewer / Coach (deterministic;
+  a model-backed solver can replace code choice)
+- `upsolve_memory/problems.py` — 20 families, real code + real tests,
+  lessons, KB checklists
+- `upsolve_memory/memory_store.py` — local datapack stand-in
+- `upsolve_memory/meko_store.py` — Meko Cloud backend (same interface)
+- `upsolve_memory/benchmark.py` — memory on/off controlled experiment
+- `upsolve_memory/pipeline.py` — 3-agent shared-datapack pipeline +
+  read-only Cloud recall check
+- `upsolve_memory/stats.py` — structured attempt statistics
+- `upsolve_memory/selflearning.py` — shortfall → promote → verify loop
+- `check_narration.py` — narration timing validator (<5:00)
+- `check_submission.py` — offline readiness check (numbers vs fresh
+  benchmark, no secrets/stale claims, artifacts present)
+- `cloud_seed.py` — Cloud seed (KB upload + lessons + recall; 20/20 done)
+- `record_demo.py` — timed terminal segments for the submission video
+- `KB_CHECKLISTS.md` — uploadable knowledgebase document (20 checklists)
+- `PRESENTATION.md` — submission deck source (Marp, export to PDF)
+- `build_demo_page.py` / `demo.html` — static Demo Link page
+- `DEMO_SCRIPT.md` — <5-minute submission video outline
+- `SUBMISSION.md` — submission checklist and status
+- `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
+- `tests/` — 27 unit tests
