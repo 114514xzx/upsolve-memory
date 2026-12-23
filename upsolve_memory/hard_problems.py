@@ -390,3 +390,57 @@ HARD_FAMILIES = {
     "binary_search_boundary": HARD_BINARY,
     "inclusive_endpoints": HARD_INCLUSIVE,
 }
+
+HARD_PREFIX=Problem(id="hard-range-queries",title="Many range totals",family="prefix_sum_off_by_one",
+ statement="Given tuple a and tuple queries of (l,r) inclusive indices, return tuple of sums a[l..r] for each query.",
+ naive_code="def solve(a,queries):\n pref=[0]\n for x in a: pref.append(pref[-1]+x)\n return tuple(pref[r]-pref[l] for l,r in queries)\n",
+ guarded_code="def solve(a,queries):\n pref=[0]\n for x in a: pref.append(pref[-1]+x)\n return tuple(pref[r+1]-pref[l] for l,r in queries)\n",
+ tests=((((1,2,3,4),((0,3),(1,1),(2,3))),(10,2,7)),(((5,),((0,0),)),(5,)),(((-1,2,-3),((0,2),(1,2))),(-2,-1)),(((10,20),((0,0),(1,1))),(10,20)),(((1,1,1),((0,2),)),(3,))),
+ search_query="prefix sum off by one inclusive pref r+1")
+HARD_GREEDY=Problem(id="hard-room-bookings",title="Most non-overlapping bookings",family="greedy_sort_by_end",
+ statement="Bookings tuple of (start,end). Select max number non-overlapping (end<=next start allowed). Return count.",
+ naive_code="def solve(b):\n cnt=0; last=-10**18\n for s,e in sorted(b):\n  if s>=last: cnt+=1; last=e\n return cnt\n",
+ guarded_code="def solve(b):\n cnt=0; last=-10**18\n for s,e in sorted(b,key=lambda x:x[1]):\n  if s>=last: cnt+=1; last=e\n return cnt\n",
+ tests=(((((0, 10), (1, 2), (3, 4)),), 2), ((((0, 2), (2, 4), (4, 6)),), 3), ((((1, 5), (2, 3), (4, 6)),), 2), (((),), 0), ((((0, 1),),), 1)),
+ search_query="greedy sort by end finish time activity")
+HARD_TWOSUM=Problem(id="hard-pair-count",title="Count pairs summing target",family="two_sum_self_pairing",
+ statement="Tuple a, target. Count index pairs i<j with a[i]+a[j]==target.",
+ naive_code="def solve(a,t):\n seen={}; c=0\n for x in a:\n  seen[x]=seen.get(x,0)+1\n  c+=seen.get(t-x,0)\n return c\n",
+ guarded_code="def solve(a,t):\n seen={}; c=0\n for x in a:\n  c+=seen.get(t-x,0)\n  seen[x]=seen.get(x,0)+1\n return c\n",
+ tests=((((3,),6),0),(((3,3),6),1),(((1,2,3,4),5),2),(((2,2,2),4),3),(((1,1,2),3),2)),
+ search_query="two sum check complement before insert self pairing")
+HARD_MOD=Problem(id="hard-carousel",title="Carousel position after moves",family="negative_modulo_wrap",
+ statement="Carousel n seats 0..n-1, start s, moves tuple of steps (negative backwards). Return final seat.",
+ naive_code="def solve(n,s,moves):\n pos=s+sum(moves)\n r=abs(pos)%n\n return r if pos>=0 else -r\n",
+ guarded_code="def solve(n,s,moves):\n return (s+sum(moves))%n\n",
+ tests=(((5,0,(-1,)),4),((5,2,(3,)),0),((4,1,(-6,)),3),((3,0,(0,)),0),((7,6,(2,-3)),5)),
+ search_query="negative modulo wrap circular index")
+HARD_MONO=Problem(id="hard-warmer-wait",title="Days until warmer",family="monotonic_stack_next_greater",
+ statement="Tuple temps. Return tuple wait days until strictly warmer day, 0 if none.",
+ naive_code="def solve(a):\n return tuple(1 if i+1<len(a) and a[i+1]>a[i] else 0 for i in range(len(a)))\n",
+ guarded_code="def solve(a):\n ans=[0]*len(a); st=[]\n for i,x in enumerate(a):\n  while st and a[st[-1]]<x:\n   j=st.pop(); ans[j]=i-j\n  st.append(i)\n return tuple(ans)\n",
+ tests=((((73,74,75,71,69,72,76,73),),(1,1,4,2,1,1,0,0)),(((30,30,30),),(0,0,0)),(((5,4,3),),(0,0,0)),(((1,3,2,4),),(1,2,1,0)),(((2,),),(0,))),
+ search_query="monotonic stack next greater unresolved indices")
+HARD_HEAP=Problem(id="hard-topk-threshold",title="Kth highest score",family="heap_kth_index",
+ statement="Tuple scores, k 1-indexed. Return kth highest score (duplicates count).",
+ naive_code="def solve(a,k):\n return sorted(a,reverse=True)[k]\n",
+ guarded_code="def solve(a,k):\n return sorted(a,reverse=True)[k-1]\n",
+ tests=((((5,1,9),1),9),(((5,1,9),3),1),(((7,7,7),2),7),(((3,2),2),2),(((10,),1),10)),
+ search_query="kth largest one indexed k minus one")
+HARD_XOR=Problem(id="hard-xor-queries",title="Xor range queries",family="xor_prefix_range",
+ statement="Tuple a, queries (l,r) inclusive. Return tuple xor of a[l..r] each.",
+ naive_code="def solve(a,q):\n pref=[0]\n for x in a: pref.append(pref[-1]^x)\n return tuple(pref[r]^pref[l] for l,r in q)\n",
+ guarded_code="def solve(a,q):\n pref=[0]\n for x in a: pref.append(pref[-1]^x)\n return tuple(pref[r+1]^pref[l] for l,r in q)\n",
+ tests=((((1,2,3),((0,2),(1,1))),(0,2)),(((5,),((0,0),)),(5,)),(((4,4),((0,1),)),(0,)),(((1,2,4),((0,0),(2,2))),(1,4)),(((7,7,7),((0,2),)),(7,))),
+ search_query="prefix xor pref r+1 inclusive")
+HARD_SORT=Problem(id="hard-leaderboard",title="Leaderboard order",family="sort_tiebreak_order",
+ statement="Entries tuple (name,score). Return tuple names sorted score descending, ties name ascending.",
+ naive_code="def solve(e):\n return tuple(n for n,s in sorted(e,key=lambda x:-x[1]))\n",
+ guarded_code="def solve(e):\n return tuple(n for n,s in sorted(e,key=lambda x:(-x[1],x[0])))\n",
+ tests=((((('bob',10),('amy',10),('cy',5)),),('amy','bob','cy')),(((('z',1),('a',2)),),('a','z')),(((('b',3),('a',3)),),('a','b')),(((('x',0),),),('x',)),(((('m',5),('n',5),('a',5)),),('a','m','n'))),
+ search_query="sort tiebreak score descending name ascending")
+HARD_FAMILIES.update({
+ "prefix_sum_off_by_one":HARD_PREFIX,"greedy_sort_by_end":HARD_GREEDY,
+ "two_sum_self_pairing":HARD_TWOSUM,"negative_modulo_wrap":HARD_MOD,
+ "monotonic_stack_next_greater":HARD_MONO,"heap_kth_index":HARD_HEAP,
+ "xor_prefix_range":HARD_XOR,"sort_tiebreak_order":HARD_SORT})

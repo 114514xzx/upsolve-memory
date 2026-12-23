@@ -99,6 +99,15 @@ recall runs on Meko's server-side hybrid search, verified live below.
   Dijkstra-coupon failed both ways despite the recalled lesson;
   DP-stairs and DSU-teams passed both ways). Remaining 4 families
   run after the next quota reset; no delta claimed until then.
+- Large-model hard run (2026-12-23, Nebius Token Factory,
+  `hard_eval_nebius_results.json`): set expanded to **16 hard
+  problems**, Qwen3-30B-A3B-Instruct memory **off 15/16 vs on
+  14/16** (est. cost $0.002). A 30B model already avoids nearly
+  every pitfall unaided, so there is still no headroom to measure a
+  memory gain; the one flip was negative (sort tiebreak). Honest
+  conclusion across 1.7B/30B/frontier: pitfall lessons help agents
+  that do not already know them, which our deterministic benchmark
+  models; real-model delta remains unmeasured at this scale.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
@@ -165,7 +174,7 @@ not renew.
   read-only Cloud recall check
 - `upsolve_memory/stats.py` — structured attempt statistics
 - `upsolve_memory/selflearning.py` — shortfall → promote → verify loop
-- `upsolve_memory/hard_problems.py` — 8 composite hard transfer
+- `upsolve_memory/hard_problems.py` — 16 composite hard transfer
   problems (pitfall embedded in a multi-step task) + `HARD_EVAL.md`
   pre-registered real-model protocol
 - `check_narration.py` — narration timing validator (<5:00)

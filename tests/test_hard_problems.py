@@ -6,7 +6,7 @@ from upsolve_memory.problems import FAMILIES, run_tests
 
 class HardProblemsTest(unittest.TestCase):
     def test_eight_families_all_known(self):
-        self.assertEqual(len(HARD_FAMILIES), 8)
+        self.assertEqual(len(HARD_FAMILIES), 16)
         for family in HARD_FAMILIES:
             self.assertIn(family, FAMILIES)
 

@@ -26,3 +26,12 @@ Protocol (fixed before any hard run):
 
 Results land in `hard_eval_results.json` via
 `run_hard_eval_openrouter.py`.
+
+## Nebius large-model run (pre-registered 2026-12-23, before run)
+- Expanded to 16 hard problems (8 new families).
+- Model Qwen/Qwen3-30B-A3B-Instruct-2507 via Nebius Token Factory
+  ($0.10/$0.30 per 1M; DeepSeek-V4.1-Flash-1017 returned 529 overloaded
+  on probe). Temperature 0, memory off/on all 16, budget <$5,
+  all rows reported, no re-runs.
+- Amendment before second run: DeepSeek-V4-Pro-0813 same 16 off/on,
+  max_tokens 4000 (reasoning), est <$1. Qwen result already recorded.
