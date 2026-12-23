@@ -91,7 +91,7 @@ on top; no paid model is required to run the demo.
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 27 tests
+python3 -m unittest discover -s tests -v   # 30 tests
 python3 check_submission.py            # offline readiness check
 ```
 

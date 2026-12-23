@@ -24,7 +24,7 @@ and must stay disclosed in every submission artifact.
   tokens vs ~1,718 full datapack (91.6% saved, local estimate).
 - Pipeline (shared datapack): transfer 0/20 vs 20/20, 20 shared
   lessons, 80 decision traces, 60 artifacts, 21-item Coach plan.
-  27 tests green. Self-learning loop
+  30 tests green. Self-learning loop
   (`selflearning.py`): 20/20 shortfalls detected, 20/20 closed after
   promote, verify hit rate 100%.
 - Structured stats leg (`upsolve_memory/stats.py`, in pipeline

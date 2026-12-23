@@ -95,7 +95,7 @@ SLIDES = [
    "Sliding-window shrink · Dijkstra stale entries · negative modulo wrap · float tolerance",
    "Monotonic stack · k-th index · anagram counts · grid boundary neighbours",
    "DSU root finding · prefix-xor range · sort tie-break · floor division",
-   "Each family: training + transfer problem, root-cause lesson, KB checklist. Real code, real tests."]),
+   "Each family: training + transfer, lesson, KB checklist. All 20 mapped to real CF problems (CF_MAPPING.md)."]),
  ("Controlled experiment", [
    "Fresh datapack per family, so families cannot leak into each other:",
    "@@BARS",
@@ -116,11 +116,11 @@ SLIDES = [
  ("Why it wins the rubric", [
    "##Meko use (30%) — every context part: conversations, private→shared memory, KB, artifacts, traces, token tracking",
    "##Impact (25%) — upsolving is a daily routine; shared memory means never solving it twice",
-   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 27 tests",
+   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 30 tests",
    "##Innovation (15%) — failure-as-curriculum across agents + promote→KB finding",
    "##Presentation (10%) — one story: fail → promote → pass"]),
  ("Try it", [
-   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 27 tests, no key needed`",
+   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 30 tests, no key needed`",
    "Any model / MCP client can sit on top; the memory contract stays.",
    "##Upsolve Memory — remember everything, repeat nothing."]),
 ]

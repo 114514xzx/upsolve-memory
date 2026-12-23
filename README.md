@@ -25,7 +25,7 @@ python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 27 tests
+python3 -m unittest discover -s tests -v   # 30 tests
 ```
 
 ## Results so far (2026-12-22)
@@ -73,9 +73,11 @@ recall runs on Meko's server-side hybrid search, verified live below.
   headline numbers.
 - Problems are self-written seed problems modelled on classic
   Codeforces-style pitfalls, not scraped CF statements; 20 families
-  is prototype scale. 11 families are mapped to real CF problems
-  where the same pitfall decides AC/WA (`CF_MAPPING.md`, ids verified
-  against the official CF API 2026-12-22).
+  is prototype scale. All 20 families are mapped to real CF problems
+  where the same pitfall decides AC/WA (`CF_MAPPING.md`; first 11 ids
+  verified against the official CF API 2026-12-22, remaining 9 added
+  2026-12-23 via problemset mirrors/editorials; the float-tolerance
+  row is a closest-match with an explicit caveat).
 - Real-model runs (2026-12-22/23, OpenRouter free tier, $0,
   `model_eval_results.json`): Nemotron 3 Ultra solved 5/5 transfer
   problems with memory off and 5/5 on — a frontier model leaves no
@@ -89,6 +91,14 @@ recall runs on Meko's server-side hybrid search, verified live below.
   failed both ways). Impact therefore rests on the CF-mapped pitfall
   line above, not on a real-model delta; headline numbers do not
   depend on either run.
+- Hard composite transfer set (2026-12-23, `HARD_EVAL.md`
+  pre-registered protocol, `hard_eval_results.json`): 8 problems
+  embedding one family's pitfall in a multi-step disguised task.
+  First 4 families run within the day's remaining free quota:
+  LFM3-1.7B **2/4 memory off vs 2/4 memory on** (BFS-grid and
+  Dijkstra-coupon failed both ways despite the recalled lesson;
+  DP-stairs and DSU-teams passed both ways). Remaining 4 families
+  run after the next quota reset; no delta claimed until then.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
@@ -155,6 +165,9 @@ not renew.
   read-only Cloud recall check
 - `upsolve_memory/stats.py` — structured attempt statistics
 - `upsolve_memory/selflearning.py` — shortfall → promote → verify loop
+- `upsolve_memory/hard_problems.py` — 8 composite hard transfer
+  problems (pitfall embedded in a multi-step task) + `HARD_EVAL.md`
+  pre-registered real-model protocol
 - `check_narration.py` — narration timing validator (<5:00)
 - `check_submission.py` — offline readiness check (numbers vs fresh
   benchmark, no secrets/stale claims, artifacts present)
@@ -166,4 +179,4 @@ not renew.
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
 - `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
-- `tests/` — 27 unit tests
+- `tests/` — 30 unit tests

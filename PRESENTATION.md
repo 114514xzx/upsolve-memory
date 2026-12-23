@@ -148,7 +148,7 @@ the datapack knowledge base** — so promoted lessons are recalled with
 - **Impact (25%)** — upsolving is a daily routine for competitive
   programmers; shared memory means never solving it twice.
 - **Technical (20%)** — controlled on/off experiment, deterministic
-  core (no paid model), same interface local and Cloud, 27 tests.
+  core (no paid model), same interface local and Cloud, 30 tests.
 - **Innovation (15%)** — failure-as-curriculum across agents, plus
   the promote→KB recall finding.
 - **Presentation (10%)** — one story: fail → promote → pass.
@@ -162,7 +162,7 @@ python3 demo.py                        # fail -> promote -> pass
 python3 -m upsolve_memory.benchmark    # 20-family experiment
 python3 -m upsolve_memory.pipeline     # 3-agent shared datapack
 python3 build_demo_page.py             # static demo page
-python3 -m unittest discover -s tests  # 27 tests, no key needed
+python3 -m unittest discover -s tests  # 30 tests, no key needed
 ```
 
 Any model / MCP client can sit on top; the memory contract stays.
