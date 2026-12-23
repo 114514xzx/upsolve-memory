@@ -1,0 +1,472 @@
+{
+  "families": 20,
+  "distractors": 60,
+  "symptom_query": {
+    "correct_inject": 20,
+    "wrong_inject": 0,
+    "abstain": 0,
+    "ungated_wrong_top1": 0,
+    "rows": [
+      {
+        "family": "inclusive_endpoints",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 1.0,
+          "runner_up": 0.46,
+          "candidates": 3,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "binary_search_boundary",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.442,
+          "runner_up": 0.234,
+          "candidates": 11,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "prefix_sum_off_by_one",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.763,
+          "runner_up": 0.441,
+          "candidates": 18,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "dp_base_case",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.687,
+          "runner_up": 0.245,
+          "candidates": 7,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "knapsack_item_reuse",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.88,
+          "runner_up": 0.136,
+          "candidates": 6,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "greedy_sort_by_end",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 1.0,
+          "runner_up": 0.22,
+          "candidates": 13,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "bfs_visited_on_enqueue",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.519,
+          "runner_up": 0.102,
+          "candidates": 9,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "two_sum_self_pairing",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.651,
+          "runner_up": 0.189,
+          "candidates": 71,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "sliding_window_shrink",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.47,
+          "runner_up": 0.105,
+          "candidates": 7,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "dijkstra_visited_on_push",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.596,
+          "runner_up": 0.205,
+          "candidates": 9,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "negative_modulo_wrap",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.839,
+          "runner_up": 0.311,
+          "candidates": 9,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "float_tolerance_equality",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.795,
+          "runner_up": 0.287,
+          "candidates": 6,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "monotonic_stack_next_greater",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 1.0,
+          "runner_up": 0.253,
+          "candidates": 7,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "heap_kth_index",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.588,
+          "runner_up": 0.321,
+          "candidates": 8,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "anagram_frequency_counts",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.452,
+          "runner_up": 0.166,
+          "candidates": 6,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "grid_boundary_neighbors",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.66,
+          "runner_up": 0.406,
+          "candidates": 14,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "dsu_root_finding",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.701,
+          "runner_up": 0.21,
+          "candidates": 8,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "xor_prefix_range",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.594,
+          "runner_up": 0.456,
+          "candidates": 12,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "sort_tiebreak_order",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.625,
+          "runner_up": 0.08,
+          "candidates": 6,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "floor_division_negative",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 1.0,
+          "runner_up": 0.255,
+          "candidates": 9,
+          "decision": "inject_top1"
+        }
+      }
+    ]
+  },
+  "statement_query": {
+    "correct_inject": 5,
+    "wrong_inject": 1,
+    "abstain": 14,
+    "ungated_wrong_top1": 11,
+    "rows": [
+      {
+        "family": "inclusive_endpoints",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.428,
+          "runner_up": 0.151,
+          "candidates": 21,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "binary_search_boundary",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.181,
+          "runner_up": 0.095,
+          "candidates": 6,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "prefix_sum_off_by_one",
+        "outcome": "wrong:xor_prefix_range",
+        "gate": {
+          "coverage": 0.47,
+          "runner_up": 0.372,
+          "candidates": 16,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "dp_base_case",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.272,
+          "runner_up": 0.248,
+          "candidates": 20,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "knapsack_item_reuse",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.082,
+          "runner_up": 0.082,
+          "candidates": 3,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "greedy_sort_by_end",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.208,
+          "runner_up": 0.192,
+          "candidates": 23,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "bfs_visited_on_enqueue",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.109,
+          "runner_up": 0.107,
+          "candidates": 16,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "two_sum_self_pairing",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.164,
+          "runner_up": 0.143,
+          "candidates": 21,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "sliding_window_shrink",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.096,
+          "runner_up": 0.092,
+          "candidates": 19,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "dijkstra_visited_on_push",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.124,
+          "runner_up": 0.076,
+          "candidates": 19,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "negative_modulo_wrap",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.182,
+          "runner_up": 0.179,
+          "candidates": 80,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "float_tolerance_equality",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.197,
+          "runner_up": 0.173,
+          "candidates": 18,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "monotonic_stack_next_greater",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.325,
+          "runner_up": 0.155,
+          "candidates": 19,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "heap_kth_index",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.577,
+          "runner_up": 0.242,
+          "candidates": 23,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "anagram_frequency_counts",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.203,
+          "runner_up": 0.194,
+          "candidates": 22,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "grid_boundary_neighbors",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.132,
+          "runner_up": 0.123,
+          "candidates": 18,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "dsu_root_finding",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.133,
+          "runner_up": 0.075,
+          "candidates": 14,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "family": "xor_prefix_range",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.68,
+          "runner_up": 0.449,
+          "candidates": 19,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "sort_tiebreak_order",
+        "outcome": "correct",
+        "gate": {
+          "coverage": 0.335,
+          "runner_up": 0.12,
+          "candidates": 14,
+          "decision": "inject_top1"
+        }
+      },
+      {
+        "family": "floor_division_negative",
+        "outcome": "abstain",
+        "gate": {
+          "coverage": 0.162,
+          "runner_up": 0.131,
+          "candidates": 25,
+          "decision": "below_threshold"
+        }
+      }
+    ]
+  },
+  "irrelevant_queries": {
+    "n": 5,
+    "abstained": 5,
+    "rows": [
+      {
+        "query": "quantum chromodynamics lattice gauge",
+        "injected": [],
+        "gate": {
+          "decision": "no_recall",
+          "coverage": 0.0
+        }
+      },
+      {
+        "query": "how to bake sourdough bread at home",
+        "injected": [],
+        "gate": {
+          "coverage": 0.131,
+          "runner_up": 0.119,
+          "candidates": 3,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "query": "translate this poem into French",
+        "injected": [],
+        "gate": {
+          "coverage": 0.179,
+          "runner_up": 0.0,
+          "candidates": 1,
+          "decision": "below_threshold"
+        }
+      },
+      {
+        "query": "stock market opening hours today",
+        "injected": [],
+        "gate": {
+          "decision": "no_recall",
+          "coverage": 0.0
+        }
+      },
+      {
+        "query": "best way to train a puppy",
+        "injected": [],
+        "gate": {
+          "coverage": 0.268,
+          "runner_up": 0.254,
+          "candidates": 17,
+          "decision": "below_threshold"
+        }
+      }
+    ]
+  }
+}
