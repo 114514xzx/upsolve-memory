@@ -1,0 +1,39 @@
+{
+  "model": "liquid/lfm-3-1.7b:free",
+  "protocol": "HARD_EVAL.md",
+  "rows": [
+    {
+      "family": "bfs_visited_on_enqueue",
+      "problem": "hard-flood-fill-reach",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    },
+    {
+      "family": "dijkstra_visited_on_push",
+      "problem": "hard-coupon-route",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    },
+    {
+      "family": "dp_base_case",
+      "problem": "hard-broken-stairs",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "dsu_root_finding",
+      "problem": "hard-teams-largest",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    }
+  ],
+  "date": "2026-12-23",
+  "n": 4,
+  "off_pass": 2,
+  "on_pass": 2,
+  "complete": false
+}
