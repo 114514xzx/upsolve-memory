@@ -16,7 +16,7 @@ efficiency, both measured below).
 
 Live: repo https://github.com/114514xzx/upsolve-memory ·
 demo https://114514xzx.github.io/upsolve-memory/demo.html ·
-video `demo.mp4` in repo (2:48, subtitles `demo.srt`).
+video `demo.mp4` in repo (3:12, subtitles `demo.srt`).
 
 ## Run (local, no key, no paid model)
 

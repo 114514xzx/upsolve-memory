@@ -87,22 +87,37 @@ Watch the self-learning replay: twenty of twenty weak searches before the lesson
 Any model or MCP client can sit on top; the deterministic core runs with no paid model, and the same interface runs locally and on Cloud.
 
 23
-00:02:31,560 --> 00:02:34,928
-Competitive programmers upsolve after every contest.
+00:02:29,400 --> 00:02:35,400
+Textbook pitfalls already live in model weights, so memory adds little there.
 
 24
-00:02:34,928 --> 00:02:38,296
-Upsolve Memory means the team of agents never solves the same mistake twice.
+00:02:35,400 --> 00:02:41,400
+Its real value is private knowledge no weight contains: twelve arbitrary club conventions a model cannot guess.
 
 25
-00:02:38,296 --> 00:02:41,664
-Remember everything, repeat nothing.
+00:02:41,400 --> 00:02:47,400
+With memory off, Qwen3-30B scored two of twelve.
 
 26
-00:02:41,664 --> 00:02:45,032
-Setup is one command in the repo.
+00:02:47,400 --> 00:02:53,400
+With memory on and the relevance gate, nine of twelve, recalling the right lesson twelve of twelve amid twenty distractor lessons.
 
 27
-00:02:45,032 --> 00:02:48,400
-Built with AI assistance, as the rules explicitly allow any model and MCP client.
+00:02:55,560 --> 00:02:58,928
+Competitive programmers upsolve after every contest.
 
+28
+00:02:58,928 --> 00:03:02,296
+Upsolve Memory means the team of agents never solves the same mistake twice.
+
+29
+00:03:02,296 --> 00:03:05,664
+Remember everything, repeat nothing.
+
+30
+00:03:05,664 --> 00:03:09,032
+Setup is one command in the repo.
+
+31
+00:03:09,032 --> 00:03:12,400
+Built with AI assistance, as the rules explicitly allow any model and MCP client.

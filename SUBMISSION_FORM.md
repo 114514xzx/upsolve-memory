@@ -104,7 +104,7 @@ on top; no paid model is required to run the demo.
 
 - Public repo: https://github.com/114514xzx/upsolve-memory
 - Demo Link: https://114514xzx.github.io/upsolve-memory/demo.html
-- Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (2:48, animated; subtitles `demo.srt`)
+- Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (3:12, animated; subtitles `demo.srt`)
 - Presentation: `PRESENTATION.pdf` (11 slides, in repo)
 
 ## Setup (for judges)

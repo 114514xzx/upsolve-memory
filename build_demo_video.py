@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1920, 1080, 24
-DUR = 168.4
+DUR = 192.3
 BG = (13, 18, 32)
 PANEL = (24, 32, 52)
 PANEL2 = (31, 42, 68)
@@ -375,8 +375,50 @@ def scene_close(d, t):  # 149.4 - 168.4
          "Built with AI assistance — the rules explicitly allow any model and MCP client.",
          32, MUT, anchor="mm", alpha=ease(seg(t, 162, 163.4)))
 
+CONVENTIONS = ["end-exclusive", "tiebreak name desc", "1-based wrap",
+               "ordered pairs", "diagonal adjacency", "round half down",
+               "upper median", "+5 more club rules"]
+
+def scene_private(d, t):  # 149.4 - 173.4
+    t0 = 149.4
+    header(d, "5 · PRIVATE KNOWLEDGE", t)
+    text(d, (90, 140), "What no model weight contains", 54, INK, True)
+    text(d, (90, 220), "12 arbitrary club conventions — unguessable by design",
+         38, MUT, alpha=ease(seg(t, t0 + 1, t0 + 2.2)))
+    if t < t0 + 9:
+        for i, name in enumerate(CONVENTIONS):
+            p = ease(seg(t, t0 + 2.5 + i * 0.6, t0 + 3.2 + i * 0.6))
+            if p <= 0: continue
+            cx = 480 + (i % 2) * 960
+            cy = 400 + (i // 2) * 140
+            chip(d, cx, cy, name, [PURPLE, CYAN, AMBER, BLUE][i % 4],
+                 alpha=p, size=36)
+        text(d, (960, 1010),
+             "textbook pitfalls live in weights — private conventions do not",
+             36, MUT, anchor="mm", alpha=ease(seg(t, t0 + 7, t0 + 8.2)))
+        return
+    text(d, (90, 300), "Qwen3-30B · transfer problems passed", 44, INK, True)
+    for row, (label, val, color, ts) in enumerate([
+            ("memory OFF", 2, RED, t0 + 9.5),
+            ("memory ON + gate", 9, GREEN, t0 + 13)]):
+        y = 420 + row * 180
+        text(d, (90, y + 30), label, 42, color, True)
+        rrect(d, [560, y, 1460, y + 84], 16, fill=PANEL, outline=PANEL2)
+        p = ease(seg(t, ts, ts + 3))
+        if p > 0:
+            rrect(d, [560, y, 560 + 900 * val / 12 * p, y + 84], 16,
+                  fill=color)
+        n = int(round(val * p))
+        text(d, (1530, y + 42), f"{n}/12", 64, color, True, anchor="lm")
+    text(d, (960, 850), "right lesson recalled 12/12 amid 20 distractor lessons",
+         44, CYAN, True, anchor="mm", alpha=ease(seg(t, t0 + 18, t0 + 19.2)))
+    text(d, (960, 960),
+         "pre-registered protocol · single run · caveats in README",
+         34, MUT, anchor="mm", alpha=ease(seg(t, t0 + 20, t0 + 21.2)))
+
 SCENES = [(19.6, scene_hook), (45.9, scene_failure), (76.7, scene_transfer),
-          (117.4, scene_metrics), (149.4, scene_arch), (1e9, scene_close)]
+          (117.4, scene_metrics), (149.4, scene_arch),
+          (173.4, scene_private), (1e9, lambda d, t: scene_close(d, t - 24))]
 
 def frame(t):
     img = Image.new("RGB", (W, H), BG)
