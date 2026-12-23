@@ -30,7 +30,7 @@ REQUIRED = [
     "KB_CHECKLISTS.md", "demo.py", "record_demo.py", "check_narration.py",
     "CF_MAPPING.md", "model_eval.py", "demo.mp4", "demo.srt", "LICENSE",
     "HARD_EVAL.md", "hard_eval_results.json", "hard_eval_nebius_results.json", "hard_eval_gate_results.json",
-    "model_eval_results.json",
+    "model_eval_results.json", "gate_robustness_results.json",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
                "SUBMISSION_FORM.md"]
@@ -40,7 +40,7 @@ SECRET_PATTERNS = [
     r"BEGIN (RSA |EC )?PRIVATE KEY",
 ]
 STALE_CLAIMS = ["12 of 20", "newest 8 seed", "seed next", "pending upload",
-                "8 families", "12 families", "16 families", "23 tests"]
+                "8 families", "12 families", "16 families", "23 tests", "34 tests"]
 
 
 def main() -> int:

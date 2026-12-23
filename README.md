@@ -25,7 +25,7 @@ python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 34 tests
+python3 -m unittest discover -s tests -v   # 37 tests
 ```
 
 ## Results so far (2026-12-22)
@@ -119,7 +119,15 @@ recall runs on Meko's server-side hybrid search, verified live below.
   removed the net negative (Dijkstra-coupon now passes; sort
   tiebreak still fails with the lesson). Single run, provider
   nondeterminism possible: we claim "no longer net-negative",
-  not a memory gain.
+  not a memory gain. The threshold itself is exercised locally in
+  one shared noisy datapack (20 lessons + 60 distractors,
+  `gate_robustness_results.json`, deterministic, no model calls):
+  symptom queries inject correctly **20/20, 0 wrong**; raw
+  statement queries — where ungated top-1 is wrong 11/20 — inject
+  5 correct, **1 wrong, and abstain 14/20**, converting most
+  would-be distractions into unaided solving (at the cost of also
+  abstaining on some correct recalls); 5/5 irrelevant queries
+  abstain. 37 tests green.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`

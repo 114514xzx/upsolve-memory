@@ -48,3 +48,13 @@ Results land in `hard_eval_results.json` via
   reported; no re-runs. Note: per-family store holds one lesson, so
   gate mainly tests conditional framing here; threshold/margin
   protect the shared multi-lesson datapack.
+
+## Gate threshold check (local, 2026-12-23, after gate run)
+- The model gate run injected 16/16 (per-family store), leaving the
+  coverage/margin threshold untested. Deterministic follow-up in
+  one shared noisy datapack (20 lessons + 60 distractors;
+  `run_gate_robustness`, `gate_robustness_results.json`): symptom
+  queries 20 correct / 0 wrong / 0 abstain; statement queries
+  5 correct / 1 wrong / 14 abstain vs 11/20 wrong ungated top-1;
+  irrelevant queries abstain 5/5. No model calls, no re-tuning of
+  thresholds after seeing results.

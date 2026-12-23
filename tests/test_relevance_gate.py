@@ -35,3 +35,26 @@ class TestGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestGateInNoisySharedStore(unittest.TestCase):
+    """Gate threshold/margin in one shared datapack (20 lessons +
+    60 distractors) — the regime the per-family model run could
+    not exercise (it injected 16/16)."""
+    @classmethod
+    def setUpClass(cls):
+        from upsolve_memory.robustness import run_gate_robustness
+        cls.r = run_gate_robustness()
+
+    def test_symptom_queries_all_correct(self):
+        m = self.r["symptom_query"]
+        self.assertEqual((m["correct_inject"], m["wrong_inject"],
+                          m["abstain"]), (20, 0, 0))
+
+    def test_statement_queries_mostly_abstain_not_wrong(self):
+        m = self.r["statement_query"]
+        self.assertEqual(m["ungated_wrong_top1"], 11)
+        self.assertLessEqual(m["wrong_inject"], 1)
+        self.assertGreaterEqual(m["abstain"], 14)
+
+    def test_irrelevant_queries_abstain(self):
+        self.assertEqual(self.r["irrelevant_queries"]["abstained"], 5)
