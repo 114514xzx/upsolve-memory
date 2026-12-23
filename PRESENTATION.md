@@ -106,8 +106,9 @@ Fresh datapack per family, so families cannot leak into each other:
 | Token saving | **91.6% (11.9x smaller slice)** |
 
 Real-model check (honest): LFM3-1.7B seed 17/20 vs 17/20;
-Qwen3-30B hard set 15/16 off vs 14/16 on — strong models already
-avoid these pitfalls, so no real-model delta is claimed; the
+Qwen3-30B hard set 15/16 off vs 14/16 on ungated, 15/16 with a
+relevance gate (top-1, coverage/margin threshold, conditional
+framing) — gate removes the net negative; no memory gain claimed; the
 deterministic core isolates the memory mechanic.
 
 Local chars/4 token estimate; Cloud leg re-measures with
@@ -153,7 +154,7 @@ the datapack knowledge base** — so promoted lessons are recalled with
 - **Impact (25%)** — upsolving is a daily routine for competitive
   programmers; shared memory means never solving it twice.
 - **Technical (20%)** — controlled on/off experiment, deterministic
-  core (no paid model), same interface local and Cloud, 30 tests.
+  core (no paid model), same interface local and Cloud, 34 tests.
 - **Innovation (15%)** — failure-as-curriculum across agents, plus
   the promote→KB recall finding.
 - **Presentation (10%)** — one story: fail → promote → pass.
@@ -167,7 +168,7 @@ python3 demo.py                        # fail -> promote -> pass
 python3 -m upsolve_memory.benchmark    # 20-family experiment
 python3 -m upsolve_memory.pipeline     # 3-agent shared datapack
 python3 build_demo_page.py             # static demo page
-python3 -m unittest discover -s tests  # 30 tests, no key needed
+python3 -m unittest discover -s tests  # 34 tests, no key needed
 ```
 
 Any model / MCP client can sit on top; the memory contract stays.

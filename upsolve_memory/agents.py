@@ -10,6 +10,34 @@ from .memory_store import LocalMemoryStore
 from .problems import KB_DOCS, LESSONS, Problem, run_tests
 
 
+GATE_MIN_COVERAGE = 0.30   # symptom-term coverage needed to inject
+GATE_MIN_MARGIN = 1.25     # top-1 must beat runner-up by this factor
+
+
+def relevance_gate(store, query: str):
+    """Decide which recalled lessons may enter a prompt.
+
+    Lesson injection is not free: Qwen3-30B hard run flipped one
+    problem pass->fail with memory on (15/16 off vs 14/16 on), i.e. a
+    recalled lesson can distract. Gate: inject at most the top-1
+    lesson, only if it covers >=30% of the symptom query's weighted
+    terms and clearly outranks the runner-up; ambiguous or weak
+    recall injects nothing (fall back to unaided solving).
+    Returns (injected_memories, gate_info)."""
+    scored = store.memory_search_scored(query, shared_only=True)
+    if not scored:
+        return [], {"decision": "no_recall", "coverage": 0.0}
+    cov, top = scored[0]
+    runner = scored[1][0] if len(scored) > 1 else 0.0
+    info = {"coverage": round(cov, 3), "runner_up": round(runner, 3),
+            "candidates": len(scored)}
+    if cov < GATE_MIN_COVERAGE:
+        return [], {**info, "decision": "below_threshold"}
+    if runner and cov < GATE_MIN_MARGIN * runner:
+        return [], {**info, "decision": "ambiguous"}
+    return [top], {**info, "decision": "inject_top1"}
+
+
 class Solver:
     name = "solver"
 
@@ -18,10 +46,9 @@ class Solver:
 
     def attempt(self, problem: Problem, *, use_memory: bool) -> dict:
         cid = self.store.conversation_create(f"{self.name}: {problem.title}")
-        recalled = []
+        recalled, gate = [], None
         if use_memory:
-            ctx = self.store.context_search(problem.search_query)
-            recalled = ctx["memories"]
+            recalled, gate = relevance_gate(self.store, problem.search_query)
         guarded = any(problem.family in m.tags for m in recalled)
         code = problem.guarded_code if guarded else problem.naive_code
         reasoning = ("Recalled shared lesson: " + recalled[0].text
@@ -35,7 +62,7 @@ class Solver:
             f"solution/{problem.id}/{'memory' if use_memory else 'fresh'}.py",
             code)
         return {"problem": problem.id, "used_memory": use_memory,
-                "recalled": [m.text for m in recalled],
+                "recalled": [m.text for m in recalled], "gate": gate,
                 "passed": passed, "results": results}
 
 
@@ -63,7 +90,11 @@ class ModelBackedSolver(Solver):
                  f"Write exactly this function: {sig}",
                  f"Example: solve{ex_args} == {ex_out!r}"]
         if recalled:
-            lines.append("Shared lessons from your team's memory:")
+            lines.append("A possibly relevant lesson from your team's "
+                         "memory. Apply it only if it matches this "
+                         "problem's exact conditions; if the statement "
+                         "specifies different rules, follow the statement "
+                         "and ignore the lesson:")
             lines += [f"- {m.text}" for m in recalled]
         return "\n".join(lines)
 
@@ -71,8 +102,8 @@ class ModelBackedSolver(Solver):
         if self.code_generator is None:
             return super().attempt(problem, use_memory=use_memory)
         cid = self.store.conversation_create(f"{self.name}: {problem.title}")
-        recalled = (self.store.context_search(problem.search_query)["memories"]
-                    if use_memory else [])
+        recalled, gate = (relevance_gate(self.store, problem.search_query)
+                          if use_memory else ([], None))
         prompt = self.build_prompt(problem, recalled)
         code = self.code_generator(prompt)
         self.store.conversation_add_message(
@@ -83,7 +114,8 @@ class ModelBackedSolver(Solver):
             f"solution/{problem.id}/model-{'memory' if use_memory else 'fresh'}.py",
             code)
         return {"problem": problem.id, "used_memory": use_memory,
-                "recalled": [m.text for m in recalled], "prompt": prompt,
+                "recalled": [m.text for m in recalled], "gate": gate,
+                "prompt": prompt,
                 "passed": all(r["passed"] for r in results),
                 "results": results}
 

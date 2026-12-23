@@ -25,7 +25,7 @@ python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 30 tests
+python3 -m unittest discover -s tests -v   # 34 tests
 ```
 
 ## Results so far (2026-12-22)
@@ -108,6 +108,18 @@ recall runs on Meko's server-side hybrid search, verified live below.
   conclusion across 1.7B/30B/frontier: pitfall lessons help agents
   that do not already know them, which our deterministic benchmark
   models; real-model delta remains unmeasured at this scale.
+- Relevance-gate follow-up (2026-12-23, pre-registered in
+  `HARD_EVAL.md`, `hard_eval_gate_results.json`): ungated injection
+  flipped one problem pass->fail, so recall now passes a relevance
+  gate — at most top-1 lesson, IDF-weighted symptom coverage
+  >=0.30 and >=1.25x runner-up, else inject nothing — and the
+  prompt frames the lesson conditionally (statement wins).
+  Qwen3-30B same 16 hard problems, memory on+gate: **15/16**
+  (vs off 15/16, ungated on 14/16; est. cost $0.001). The gate
+  removed the net negative (Dijkstra-coupon now passes; sort
+  tiebreak still fails with the lesson). Single run, provider
+  nondeterminism possible: we claim "no longer net-negative",
+  not a memory gain.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
@@ -188,4 +200,4 @@ not renew.
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
 - `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
-- `tests/` — 30 unit tests
+- `tests/` — 34 unit tests

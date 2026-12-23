@@ -29,7 +29,7 @@ REQUIRED = [
     "PRESENTATION.pdf", "DEMO_SCRIPT.md", "NARRATION.md", "demo.html",
     "KB_CHECKLISTS.md", "demo.py", "record_demo.py", "check_narration.py",
     "CF_MAPPING.md", "model_eval.py", "demo.mp4", "demo.srt", "LICENSE",
-    "HARD_EVAL.md", "hard_eval_results.json", "hard_eval_nebius_results.json",
+    "HARD_EVAL.md", "hard_eval_results.json", "hard_eval_nebius_results.json", "hard_eval_gate_results.json",
     "model_eval_results.json",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
@@ -81,6 +81,8 @@ def main() -> int:
             needles.append(f"{r['on_pass']}/20")
         needles += [f"{hard['off_pass']}/{hard['n']}",
                     f"{hard['on_pass']}/{hard['n']}"]
+        gate = json.loads((ROOT / "hard_eval_gate_results.json").read_text())
+        needles.append(f"{gate['on_gate_pass']}/{gate['n']}")
         for doc in ["README.md", "PRESENTATION.md", "SUBMISSION_FORM.md"]:
             text = (ROOT / doc).read_text(encoding="utf-8")
             for needle in needles:

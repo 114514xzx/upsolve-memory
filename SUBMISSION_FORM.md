@@ -59,7 +59,10 @@ the datapack knowledge base, so promoted lessons are recalled with
 
 Real-model checks are reported honestly in the README: LFM3-1.7B
 seed transfer 17/20 memory-off vs 17/20 memory-on, and Qwen3-30B
-on a 16-problem hard composite set 15/16 off vs 14/16 on. Strong
+on a 16-problem hard composite set 15/16 off vs 14/16 on ungated;
+a relevance gate (top-1 only, symptom-coverage/margin threshold,
+conditional framing) brought memory-on to 15/16 — no longer
+net-negative, still no claimed gain. Strong
 models already avoid most of these pitfalls unaided, so we claim no
 real-model delta at this scale; the controlled deterministic
 experiment isolates what the shared-memory mechanic itself buys,
@@ -100,7 +103,7 @@ on top; no paid model is required to run the demo.
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 30 tests
+python3 -m unittest discover -s tests -v   # 34 tests
 python3 check_submission.py            # offline readiness check
 ```
 

@@ -73,6 +73,29 @@ class LocalMemoryStore:
                 return
         raise KeyError(memory_id)
 
+    def memory_search_scored(self, query: str, *, shared_only: bool = False):
+        """[(coverage, memory)] ranked; coverage = IDF-weighted share of
+        query terms the lesson matches (0..1). The relevance gate in
+        agents.py thresholds this before injecting a lesson."""
+        import math
+        from collections import Counter
+        q = _terms(query)
+        pool = [m for m in self.memories if not shared_only or m.shared]
+        df: Counter = Counter()
+        doc_terms = []
+        for m in pool:
+            terms = _terms(m.text) | set(m.tags)
+            doc_terms.append(terms); df.update(terms)
+        n = len(pool)
+        weight = {t: math.log((n + 1) / (df[t] + 1)) + 1.0 for t in q}
+        total = sum(weight.values()) or 1.0
+        scored = []
+        for m, terms in zip(pool, doc_terms):
+            cov = sum(weight[t] for t in q & terms) / total
+            if cov:
+                scored.append((cov, m))
+        return sorted(scored, key=lambda x: -x[0])
+
     def memory_search(self, query: str, *, shared_only: bool = False) -> list[Memory]:
         """IDF-weighted term overlap: rare, discriminative terms (the
         root-cause vocabulary) outweigh generic words shared by many

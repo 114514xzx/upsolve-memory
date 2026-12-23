@@ -1,0 +1,213 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-23",
+  "protocol": "HARD_EVAL.md relevance-gate section",
+  "baseline": {
+    "memory_off": "15/16",
+    "memory_on_ungated": "14/16",
+    "source": "hard_eval_nebius_results.json"
+  },
+  "n": 16,
+  "on_gate_pass": 15,
+  "usage": {
+    "prompt_tokens": 2962,
+    "completion_tokens": 2166,
+    "calls": 16
+  },
+  "est_cost_usd": 0.0009,
+  "rows": [
+    {
+      "family": "bfs_visited_on_enqueue",
+      "problem": "hard-flood-fill-reach",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.639,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "dijkstra_visited_on_push",
+      "problem": "hard-coupon-route",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "dp_base_case",
+      "problem": "hard-broken-stairs",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "dsu_root_finding",
+      "problem": "hard-teams-largest",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.805,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "knapsack_item_reuse",
+      "problem": "hard-limited-picks",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "sliding_window_shrink",
+      "problem": "hard-flip-zeros",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.639,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "binary_search_boundary",
+      "problem": "hard-ship-capacity",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.78,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "inclusive_endpoints",
+      "problem": "hard-covered-points",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.78,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "prefix_sum_off_by_one",
+      "problem": "hard-range-queries",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "greedy_sort_by_end",
+      "problem": "hard-room-bookings",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "two_sum_self_pairing",
+      "problem": "hard-pair-count",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.805,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "negative_modulo_wrap",
+      "problem": "hard-carousel",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.703,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "monotonic_stack_next_greater",
+      "problem": "hard-warmer-wait",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "heap_kth_index",
+      "problem": "hard-topk-threshold",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.371,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "xor_prefix_range",
+      "problem": "hard-xor-queries",
+      "memory_on_gate": true,
+      "recalled": 1,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    },
+    {
+      "family": "sort_tiebreak_order",
+      "problem": "hard-leaderboard",
+      "memory_on_gate": false,
+      "recalled": 1,
+      "gate": {
+        "coverage": 0.371,
+        "runner_up": 0.0,
+        "candidates": 1,
+        "decision": "inject_top1"
+      }
+    }
+  ]
+}

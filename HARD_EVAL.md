@@ -35,3 +35,16 @@ Results land in `hard_eval_results.json` via
   all rows reported, no re-runs.
 - Amendment before second run: DeepSeek-V4-Pro-0813 same 16 off/on,
   max_tokens 4000 (reasoning), est <$1. Qwen result already recorded.
+
+## Relevance-gate run (pre-registered 2026-12-23, before run)
+- Motivation: Qwen3-30B memory on flipped sort_tiebreak pass->fail
+  (off 15/16, on 14/16): ungated lesson injection can distract.
+- Change: `relevance_gate` injects at most top-1 lesson, only if
+  IDF-weighted symptom coverage >=0.30 and >=1.25x runner-up;
+  prompt frames lesson conditionally (statement wins on conflict).
+- Run: same Qwen3-30B, same 16 hard problems, memory on+gate only
+  (16 calls, temp 0, budget <$2), compared against recorded
+  off 15/16 and ungated on 14/16. All rows + gate decisions
+  reported; no re-runs. Note: per-family store holds one lesson, so
+  gate mainly tests conditional framing here; threshold/margin
+  protect the shared multi-lesson datapack.
