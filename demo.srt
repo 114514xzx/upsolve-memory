@@ -83,7 +83,7 @@ All twenty lessons are promoted and recall-verified live on Meko Cloud's free ti
 Watch the self-learning replay: twenty of twenty weak searches before the lesson, twenty of twenty closed after promote, same query hits.
 
 22
-00:02:23,140 --> 00:02:31,560
+00:02:23,140 --> 00:02:29,400
 Any model or MCP client can sit on top; the deterministic core runs with no paid model, and the same interface runs locally and on Cloud.
 
 23
