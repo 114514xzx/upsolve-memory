@@ -76,13 +76,19 @@ recall runs on Meko's server-side hybrid search, verified live below.
   is prototype scale. 11 families are mapped to real CF problems
   where the same pitfall decides AC/WA (`CF_MAPPING.md`, ids verified
   against the official CF API 2026-12-22).
-- Real-model run (2026-12-22, OpenRouter free tier, $0,
+- Real-model runs (2026-12-22/23, OpenRouter free tier, $0,
   `model_eval_results.json`): Nemotron 3 Ultra solved 5/5 transfer
   problems with memory off and 5/5 on — a frontier model leaves no
-  headroom at seed scale. LFM3-1.7B partial run: 7/8 off vs 6/8 on
-  before the free daily cap (50 req/day) stopped the run; small-model
-  delta is noise-level so far and the full 20-family run is pending
-  the next reset. Headline numbers do not depend on either run.
+  headroom at seed scale. LFM3-1.7B full 20-family run
+  (2026-12-23, after a 7/8 vs 6/8 partial run hit the free daily cap
+  on 2026-12-22): **17/20 memory off vs 17/20 memory on — no measured
+  memory gain at seed scale**. The seed transfer problems are too
+  easy for either model to leave headroom (the lesson flipped
+  `dp_base_case` fail→pass and `dsu_root_finding` pass→fail, net
+  zero; `bfs_visited_on_enqueue` and `dijkstra_visited_on_push`
+  failed both ways). Impact therefore rests on the CF-mapped pitfall
+  line above, not on a real-model delta; headline numbers do not
+  depend on either run.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`

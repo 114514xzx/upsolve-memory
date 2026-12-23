@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-23",
+  "runs": [
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "n": 5,
+      "off_pass": 5,
+      "on_pass": 5,
+      "note": "frontier free model solves transfer problems unaided; no headroom for memory delta at this scale"
+    },
+    {
+      "model": "liquid/lfm-3-1.7b:free",
+      "n_partial": 8,
+      "off_pass": 7,
+      "on_pass": 6,
+      "note": "partial run; OpenRouter free daily cap (50/day) hit mid-run, remaining families pending next reset"
+    },
+    {
+      "model": "liquid/lfm-3-1.7b:free",
+      "date": "2026-12-23",
+      "n": 20,
+      "off_pass": 17,
+      "on_pass": 17,
+      "complete": true,
+      "rows": [
+        {
+          "family": "inclusive_endpoints",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "binary_search_boundary",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "prefix_sum_off_by_one",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "dp_base_case",
+          "memory_off": false,
+          "memory_on": true
+        },
+        {
+          "family": "knapsack_item_reuse",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "greedy_sort_by_end",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "bfs_visited_on_enqueue",
+          "memory_off": false,
+          "memory_on": false
+        },
+        {
+          "family": "two_sum_self_pairing",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "sliding_window_shrink",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "dijkstra_visited_on_push",
+          "memory_off": false,
+          "memory_on": false
+        },
+        {
+          "family": "negative_modulo_wrap",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "float_tolerance_equality",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "monotonic_stack_next_greater",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "heap_kth_index",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "anagram_frequency_counts",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "grid_boundary_neighbors",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "dsu_root_finding",
+          "memory_off": true,
+          "memory_on": false
+        },
+        {
+          "family": "xor_prefix_range",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "sort_tiebreak_order",
+          "memory_off": true,
+          "memory_on": true
+        },
+        {
+          "family": "floor_division_negative",
+          "memory_off": true,
+          "memory_on": true
+        }
+      ]
+    }
+  ]
+}
