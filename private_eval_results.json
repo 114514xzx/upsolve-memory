@@ -1,0 +1,174 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-23",
+  "protocol": "PRIVATE_EVAL.md pre-registered",
+  "n": 12,
+  "train_pass": 2,
+  "off_pass": 2,
+  "on_pass": 9,
+  "usage": {
+    "prompt_tokens": 3437,
+    "completion_tokens": 2772,
+    "calls": 36
+  },
+  "est_cost_usd": 0.0012,
+  "rows": [
+    {
+      "family": "club_interval_end_exclusive",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.688,
+        "runner_up": 0.156,
+        "candidates": 15,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_interval_end_exclusive",
+      "memory_on": true
+    },
+    {
+      "family": "club_tiebreak_name_desc",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 1.0,
+        "runner_up": 0.499,
+        "candidates": 14,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_tiebreak_name_desc",
+      "memory_on": false
+    },
+    {
+      "family": "club_seat_wrap_one_based",
+      "train_pass": true,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.361,
+        "runner_up": 0.129,
+        "candidates": 14,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_seat_wrap_one_based",
+      "memory_on": true
+    },
+    {
+      "family": "club_ordered_pairs",
+      "train_pass": false,
+      "memory_off": true,
+      "gate": {
+        "coverage": 0.622,
+        "runner_up": 0.169,
+        "candidates": 17,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_ordered_pairs",
+      "memory_on": true
+    },
+    {
+      "family": "club_diagonal_adjacency",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.49,
+        "runner_up": 0.129,
+        "candidates": 13,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_diagonal_adjacency",
+      "memory_on": true
+    },
+    {
+      "family": "club_round_half_down",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.57,
+        "runner_up": 0.343,
+        "candidates": 14,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_round_half_down",
+      "memory_on": false
+    },
+    {
+      "family": "club_upper_median",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.616,
+        "runner_up": 0.176,
+        "candidates": 13,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_upper_median",
+      "memory_on": true
+    },
+    {
+      "family": "club_equal_counts_warmer",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.608,
+        "runner_up": 0.303,
+        "candidates": 17,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_equal_counts_warmer",
+      "memory_on": true
+    },
+    {
+      "family": "club_insertion_upper_bound",
+      "train_pass": true,
+      "memory_off": true,
+      "gate": {
+        "coverage": 0.649,
+        "runner_up": 0.259,
+        "candidates": 14,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_insertion_upper_bound",
+      "memory_on": true
+    },
+    {
+      "family": "club_word_equivalence_vowels",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.823,
+        "runner_up": 0.076,
+        "candidates": 12,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_word_equivalence_vowels",
+      "memory_on": true
+    },
+    {
+      "family": "club_weekday_sunday_first",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.669,
+        "runner_up": 0.213,
+        "candidates": 13,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_weekday_sunday_first",
+      "memory_on": true
+    },
+    {
+      "family": "club_reusable_items",
+      "train_pass": false,
+      "memory_off": false,
+      "gate": {
+        "coverage": 0.495,
+        "runner_up": 0.21,
+        "candidates": 14,
+        "decision": "inject_top1"
+      },
+      "recalled_family": "club_reusable_items",
+      "memory_on": false
+    }
+  ]
+}

@@ -66,7 +66,15 @@ net-negative, still no claimed gain. Gate under noise (20 lessons +
 60 distractors): symptom queries inject 20/20 correct, 0 wrong; raw
 statement queries inject 5 correct, 1 wrong, abstain 14/20. Strong
 models already avoid most of these pitfalls unaided, so we claim no
-real-model delta at this scale; the controlled deterministic
+textbook-pitfall delta at this scale. Where memory does measurably
+pay is private knowledge: in a pre-registered cross-session run
+(`PRIVATE_EVAL.md`) with 12 arbitrary club house conventions a model
+cannot guess, Qwen3-30B scored train 2/12 in session A, then on
+different-surface transfer problems in a stateless session B scored
+**2/12 memory-off → 9/12 memory-on** with the relevance gate
+(right lesson recalled 12/12 from a store also holding the 20
+textbook lessons; lessons templated, conventions fictional,
+single run — all disclosed in README). The controlled deterministic
 experiment isolates what the shared-memory mechanic itself buys,
 and all 20 families map to real Codeforces problems
 (`CF_MAPPING.md`).
@@ -105,7 +113,7 @@ on top; no paid model is required to run the demo.
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 37 tests
+python3 -m unittest discover -s tests -v   # 39 tests
 python3 check_submission.py            # offline readiness check
 ```
 

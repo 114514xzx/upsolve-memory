@@ -25,7 +25,7 @@ python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 37 tests
+python3 -m unittest discover -s tests -v   # 39 tests
 ```
 
 ## Results so far (2026-12-22)
@@ -127,7 +127,26 @@ recall runs on Meko's server-side hybrid search, verified live below.
   5 correct, **1 wrong, and abstain 14/20**, converting most
   would-be distractions into unaided solving (at the cost of also
   abstaining on some correct recalls); 5/5 irrelevant queries
-  abstain. 37 tests green.
+  abstain. 39 tests green.
+- Private-convention cross-session run (2026-12-23, pre-registered in
+  `PRIVATE_EVAL.md`, `private_eval_results.json`): textbook pitfalls
+  are in model weights, so we tested knowledge that is not — 12
+  arbitrary "club house conventions" (end-exclusive bookings,
+  name-desc tiebreak, 1-based seat wrap, ordered pairs, diagonal
+  adjacency, round-half-down, upper median, equal-counts-warmer,
+  upper-bound insertion, vowel-insensitive word equivalence,
+  Sunday-first weekdays, reusable items). Session A: Qwen3-30B
+  attempted training problems (convention unstated, no example):
+  **2/12**. Reviewer promoted templated convention lessons (pre-written,
+  not model-extracted — disclosed) into one shared store with the 20
+  textbook lessons as distractors. Session B (stateless, different
+  surface, convention again unstated): transfer **2/12 memory off →
+  9/12 memory on+gate** (gate recalled the right lesson 12/12; 3
+  failures were application failures despite recall; est. cost
+  $0.0012, 36 calls). Honest scope: conventions are fictional and
+  single-run; this measures recall+application of private knowledge,
+  which is where shared memory earns its keep, and does not replace
+  the negative textbook-pitfall result above.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
