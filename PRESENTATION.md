@@ -105,6 +105,11 @@ Fresh datapack per family, so families cannot leak into each other:
 | Full datapack prompt | ~1,718 tokens |
 | Token saving | **91.6% (11.9x smaller slice)** |
 
+Real-model check (honest): LFM3-1.7B seed 17/20 vs 17/20;
+Qwen3-30B hard set 15/16 off vs 14/16 on — strong models already
+avoid these pitfalls, so no real-model delta is claimed; the
+deterministic core isolates the memory mechanic.
+
 Local chars/4 token estimate; Cloud leg re-measures with
 `track_token_usage`.
 

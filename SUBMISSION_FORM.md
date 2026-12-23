@@ -57,6 +57,15 @@ uploaded and indexed. A real platform finding shaped the design:
 the datapack knowledge base, so promoted lessons are recalled with
 `knowledgebase_search` (explicit `datapack_id`), not `memory_search`.
 
+Real-model checks are reported honestly in the README: LFM3-1.7B
+seed transfer 17/20 memory-off vs 17/20 memory-on, and Qwen3-30B
+on a 16-problem hard composite set 15/16 off vs 14/16 on. Strong
+models already avoid most of these pitfalls unaided, so we claim no
+real-model delta at this scale; the controlled deterministic
+experiment isolates what the shared-memory mechanic itself buys,
+and all 20 families map to real Codeforces problems
+(`CF_MAPPING.md`).
+
 The deterministic core runs locally with no key and no paid model
 (`python3 demo.py`); the same agent interface runs against the local
 store or the real Meko Cloud backend, and a model-backed Solver can

@@ -15,6 +15,7 @@ this script deliberately does not perform.
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -28,6 +29,8 @@ REQUIRED = [
     "PRESENTATION.pdf", "DEMO_SCRIPT.md", "NARRATION.md", "demo.html",
     "KB_CHECKLISTS.md", "demo.py", "record_demo.py", "check_narration.py",
     "CF_MAPPING.md", "model_eval.py", "demo.mp4", "demo.srt", "LICENSE",
+    "HARD_EVAL.md", "hard_eval_results.json", "hard_eval_nebius_results.json",
+    "model_eval_results.json",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
                "SUBMISSION_FORM.md"]
@@ -63,6 +66,34 @@ def main() -> int:
         for stale in STALE_CLAIMS:
             if stale in text:
                 failures.append(f"{doc}: stale claim present: {stale!r}")
+
+    # Real-model honesty numbers must match the recorded result files,
+    # so the no-delta conclusion cannot drift from the evidence.
+    try:
+        seed = json.loads((ROOT / "model_eval_results.json").read_text())
+        runs = seed if isinstance(seed, list) else seed.get("runs", [seed])
+        full = [r for r in runs if r.get("n") == 20]
+        hard = json.loads((ROOT / "hard_eval_nebius_results.json").read_text())
+        needles = []
+        if full:
+            r = full[-1]
+            needles.append(f"{r['off_pass']}/20")
+            needles.append(f"{r['on_pass']}/20")
+        needles += [f"{hard['off_pass']}/{hard['n']}",
+                    f"{hard['on_pass']}/{hard['n']}"]
+        for doc in ["README.md", "PRESENTATION.md", "SUBMISSION_FORM.md"]:
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            for needle in needles:
+                if needle not in text:
+                    failures.append(f"{doc}: real-model number missing: {needle!r}")
+        pro = ROOT / "hard_eval_nebius_pro_results.json"
+        if pro.is_file():
+            d = json.loads(pro.read_text())
+            if d.get("n", 0) < 16 and d.get("complete") is not False:
+                failures.append("hard_eval_nebius_pro_results.json: partial "
+                                "run not marked complete=false")
+    except Exception as e:  # result files unreadable = not ready
+        failures.append(f"real-model result check failed: {e}")
 
     publishable = [p for p in ROOT.rglob("*")
                    if p.is_file() and "__pycache__" not in p.parts

@@ -1,0 +1,33 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-23",
+  "protocol": "HARD_EVAL.md Nebius section",
+  "n": 2,
+  "off_pass": 0,
+  "on_pass": 0,
+  "usage": {
+    "prompt_tokens": 673,
+    "completion_tokens": 4455,
+    "calls": 4
+  },
+  "est_cost_usd": 0.0185,
+  "rows": [
+    {
+      "family": "bfs_visited_on_enqueue",
+      "problem": "hard-flood-fill-reach",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    },
+    {
+      "family": "dijkstra_visited_on_push",
+      "problem": "hard-coupon-route",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    }
+  ],
+  "complete": false,
+  "note": "Partial run stopped at 2/16 families; not cited in README/PRESENTATION/SUBMISSION_FORM."
+}

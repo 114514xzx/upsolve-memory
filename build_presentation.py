@@ -100,9 +100,8 @@ SLIDES = [
    "Fresh datapack per family, so families cannot leak into each other:",
    "@@BARS",
    "##Training 0% (0/20) · Transfer off 0% · Transfer on 100%",
-   "##Recall precision 100% · Slice ~145 tokens vs full ~1,718",
-   "##Token saving 91.6% — 11.9x smaller slice",
-   "Local chars/4 token estimate; Cloud leg re-measures with track_token_usage."]),
+   "##Recall precision 100% · Slice ~145 vs full ~1,718 tokens (91.6% saved, 11.9x)",
+   "Real-model check: LFM3-1.7B 17/20 vs 17/20, Qwen3-30B hard 15/16 vs 14/16 — no delta claimed."]),
  ("Shared-datapack pipeline", [
    "One datapack, all 20 families, three agents:",
    "Transfer: 0/20 memory-off vs 20/20 memory-on",

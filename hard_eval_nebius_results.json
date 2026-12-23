@@ -1,0 +1,129 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-23",
+  "protocol": "HARD_EVAL.md Nebius section",
+  "n": 16,
+  "off_pass": 15,
+  "on_pass": 14,
+  "usage": {
+    "prompt_tokens": 4153,
+    "completion_tokens": 4184,
+    "calls": 32
+  },
+  "est_cost_usd": 0.0017,
+  "rows": [
+    {
+      "family": "bfs_visited_on_enqueue",
+      "problem": "hard-flood-fill-reach",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "dijkstra_visited_on_push",
+      "problem": "hard-coupon-route",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    },
+    {
+      "family": "dp_base_case",
+      "problem": "hard-broken-stairs",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "dsu_root_finding",
+      "problem": "hard-teams-largest",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "knapsack_item_reuse",
+      "problem": "hard-limited-picks",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "sliding_window_shrink",
+      "problem": "hard-flip-zeros",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "binary_search_boundary",
+      "problem": "hard-ship-capacity",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "inclusive_endpoints",
+      "problem": "hard-covered-points",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "prefix_sum_off_by_one",
+      "problem": "hard-range-queries",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "greedy_sort_by_end",
+      "problem": "hard-room-bookings",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "two_sum_self_pairing",
+      "problem": "hard-pair-count",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "negative_modulo_wrap",
+      "problem": "hard-carousel",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "monotonic_stack_next_greater",
+      "problem": "hard-warmer-wait",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "heap_kth_index",
+      "problem": "hard-topk-threshold",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "xor_prefix_range",
+      "problem": "hard-xor-queries",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "sort_tiebreak_order",
+      "problem": "hard-leaderboard",
+      "memory_off": true,
+      "memory_on": false,
+      "recalled": 1
+    }
+  ]
+}
