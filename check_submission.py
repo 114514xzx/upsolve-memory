@@ -84,6 +84,11 @@ def main() -> int:
                     f"{hard['on_pass']}/{hard['n']}"]
         gate = json.loads((ROOT / "hard_eval_gate_results.json").read_text())
         needles.append(f"{gate['on_gate_pass']}/{gate['n']}")
+        lfm_hard = json.loads((ROOT / "hard_eval_results.json").read_text())
+        if lfm_hard.get("complete") is not True:
+            failures.append("hard_eval_results.json: complete is not true")
+        needles += [f"{lfm_hard['off_pass']}/{lfm_hard['n']}",
+                    f"{lfm_hard['on_pass']}/{lfm_hard['n']}"]
         priv = json.loads((ROOT / "private_eval_results.json").read_text())
         needles += [f"{priv['off_pass']}/{priv['n']}",
                     f"{priv['on_pass']}/{priv['n']}"]

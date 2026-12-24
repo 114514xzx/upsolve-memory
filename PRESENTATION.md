@@ -105,8 +105,9 @@ Fresh datapack per family, so families cannot leak into each other:
 | Full datapack prompt | ~1,718 tokens |
 | Token saving | **91.6% (11.9x smaller slice)** |
 
-Real-model check (honest): LFM3-1.7B seed 17/20 vs 17/20;
-Qwen3-30B hard set 15/16 off vs 14/16 on ungated, 15/16 with a
+Real-model check (honest): LFM3-1.7B seed 17/20 vs 17/20, hard
+composite 4/8 off vs 5/8 on (one positive flip, n=8 — not a
+claimed gain); Qwen3-30B hard set 15/16 off vs 14/16 on ungated, 15/16 with a
 relevance gate (top-1, coverage/margin threshold, conditional
 framing) — gate removes the net negative; no memory gain claimed; the
 deterministic core isolates the memory mechanic. Gate under noise

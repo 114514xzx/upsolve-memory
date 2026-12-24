@@ -101,8 +101,7 @@ SLIDES = [
    "@@BARS",
    "##Training 0% (0/20) · Transfer off 0% · Transfer on 100%",
    "##Recall precision 100% · Slice ~145 vs full ~1,718 tokens (91.6% saved, 11.9x)",
-   "Real-model textbook: 17/20 vs 17/20; hard 15/16 off/on+gate — no gain claimed.",
-   "Private knowledge: 12 club conventions — train 2/12, transfer 2/12 off → 9/12 on+gate."]),
+   "Textbook: 17/20 vs 17/20; LFM hard 4/8→5/8 (n=8); Qwen 15/16 — no gain claimed. Private: 2/12→9/12 on+gate."]),
  ("Shared-datapack pipeline", [
    "One datapack, all 20 families, three agents:",
    "Transfer: 0/20 memory-off vs 20/20 memory-on",

@@ -58,7 +58,7 @@ the datapack knowledge base, so promoted lessons are recalled with
 `knowledgebase_search` (explicit `datapack_id`), not `memory_search`.
 
 Real-model checks are reported honestly in the README: LFM3-1.7B
-seed transfer 17/20 memory-off vs 17/20 memory-on, and Qwen3-30B
+seed transfer 17/20 memory-off vs 17/20 memory-on. On an 8-problem hard composite set (pre-registered, HARD_EVAL.md) the same 1.7B model scored 4/8 memory-off vs 5/8 memory-on — a single positive flip at n=8, reported for completeness, not claimed as a measured gain; and Qwen3-30B
 on a 16-problem hard composite set 15/16 off vs 14/16 on ungated;
 a relevance gate (top-1 only, symptom-coverage/margin threshold,
 conditional framing) brought memory-on to 15/16 — no longer

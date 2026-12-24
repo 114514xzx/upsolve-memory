@@ -232,4 +232,4 @@ not renew.
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
 - `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
-- `tests/` — 34 unit tests
+- `tests/` — 39 unit tests
