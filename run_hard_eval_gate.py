@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Qwen3-30B hard 16, memory on + relevance gate (HARD_EVAL.md)."""
-import datetime, json, subprocess, sys, time
+import datetime, os, json, subprocess, sys, time
+from pathlib import Path
 sys.path.insert(0, ".")
 from upsolve_memory.agents import ModelBackedSolver, Reviewer
 from upsolve_memory.hard_problems import HARD_FAMILIES
 from upsolve_memory.memory_store import LocalMemoryStore
 from upsolve_memory.problems import FAMILIES
 MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507"
-HELPER = "/home/hatch/workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"
+HELPER = os.environ.get("NEBIUS_CHAT_HELPER", str(Path.home() / "workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"))
 usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
 def generate(prompt):
     payload = {"model": MODEL, "temperature": 0, "max_tokens": 2000,

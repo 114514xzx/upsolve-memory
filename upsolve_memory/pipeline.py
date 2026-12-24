@@ -61,13 +61,32 @@ def run_local_pipeline() -> dict:
     }
 
 
-def run_cloud_recall(families: list[str]) -> dict:
-    """Read-only: recall already-promoted lessons from Meko Cloud."""
-    from .meko_store import MekoMemoryStore
-    datapack_id = os.environ.get("MEKO_DATAPACK_ID")
-    if not datapack_id:
-        raise RuntimeError("Set MEKO_DATAPACK_ID to your Meko datapack id")
-    store = MekoMemoryStore(datapack_id=datapack_id)
+def run_cloud_recall(families: list[str], *,
+                     conversation_id: str | None = None,
+                     max_searches: int = 8, store=None) -> dict:
+    """Read-only: recall already-promoted lessons from Meko Cloud.
+
+    One context_search per family, hard-capped at ``max_searches``
+    families (free-tier quota does not renew). Pass an existing
+    ``conversation_id`` to avoid even the conversation_create write.
+    Output is redacted by construction: family names, queries, hit
+    flags and call counts only — no datapack/conversation/memory
+    ids. ``store`` is injectable for tests (mock; no Cloud call)."""
+    unknown = [f for f in families if f not in FAMILIES]
+    if unknown:
+        raise ValueError(f"unknown families: {unknown}")
+    if len(families) > max_searches:
+        raise ValueError(
+            f"{len(families)} families > --max-searches {max_searches}; "
+            "raise the cap explicitly if you mean to spend the quota")
+    if store is None:
+        from .meko_store import MekoMemoryStore
+        datapack_id = os.environ.get("MEKO_DATAPACK_ID")
+        if not datapack_id:
+            raise RuntimeError(
+                "Set MEKO_DATAPACK_ID to your Meko datapack id")
+        store = MekoMemoryStore(datapack_id=datapack_id,
+                                conversation_id=conversation_id)
     out = {}
     for family in families:
         query = FAMILIES[family][1].search_query
@@ -82,6 +101,25 @@ def run_cloud_recall(families: list[str]) -> dict:
 
 
 if __name__ == "__main__":
-    report = run_local_pipeline()
-    print(json.dumps(report, indent=2))
-    print(format_stats(report["stats"]))
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="Local pipeline (default) or read-only Cloud recall")
+    ap.add_argument("--cloud-recall", nargs="+", metavar="FAMILY",
+                    help="read-only knowledgebase_search recall check "
+                         "for these families (needs MEKO_DATAPACK_ID; "
+                         "spends one search per family)")
+    ap.add_argument("--conversation-id",
+                    help="existing Meko conversation id to reuse, so "
+                         "no conversation_create write happens")
+    ap.add_argument("--max-searches", type=int, default=8,
+                    help="hard cap on families searched (default 8)")
+    args = ap.parse_args()
+    if args.cloud_recall:
+        print(json.dumps(run_cloud_recall(
+            args.cloud_recall,
+            conversation_id=args.conversation_id,
+            max_searches=args.max_searches), indent=2))
+    else:
+        report = run_local_pipeline()
+        print(json.dumps(report, indent=2))
+        print(format_stats(report["stats"]))

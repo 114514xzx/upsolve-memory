@@ -1,6 +1,6 @@
 # HackerEarth submission form — ready-to-paste draft
 
-Prepared 2026-12-22, **not submitted**. Repo/demo/video are live;
+Prepared 2026-12-22, updated 2026-12-24, **not submitted**. Repo/demo/video are live;
 final submit needs the
 user's confirmation (internal target: evening of 2027-01-16 Beijing).
 Run `python3 check_submission.py` before pasting — it verifies these
@@ -50,9 +50,10 @@ Coach plan, plus structured attempt statistics and a self-learning
 loop (20/20 weak searches before the lesson exists, 20/20 closed
 after promote, verify hit rate 100%).
 
-All 20 lessons are added, promoted and recall-verified live on Meko
-Cloud's free tier, and the 20-checklist knowledgebase document is
-uploaded and indexed. A real platform finding shaped the design:
+All 20 lessons are added and promoted live on Meko Cloud's free
+tier (recall verified per seed round for 15 of them — 3+4+8, latest
+round 8/8; redacted evidence in `cloud_evidence.json`), and the
+20-checklist knowledgebase document is uploaded and indexed. A real platform finding shaped the design:
 `memory_promote` moves a lesson out of the private mem0 store into
 the datapack knowledge base, so promoted lessons are recalled with
 `knowledgebase_search` (explicit `datapack_id`), not `memory_search`.
@@ -77,8 +78,17 @@ run each — all disclosed in README). We also tested model-extracted
 lessons — the Reviewer model writing each lesson from one failing
 test, no hand-editing: only 3/12 transfer, because one verdict
 underdetermines an arbitrary rule; lesson quality, not recall, is
-the bottleneck, and the pipeline's verify-after-promote loop exists
-for exactly that reason. Three mapped Codeforces problems are worked
+the bottleneck. We then pre-registered an extraction-fix attempt
+(v3: all train verdicts, explicit default-vs-club contrast, and a
+pre-promote verification loop with up to 2 revisions) — it did not
+relieve the bottleneck: transfer 1/12, worse than v2's 3/12
+(verification passed 5/12, gate recalled the right family 7/12,
+78 calls, est. $0.0028). The contrast prompt seems to anchor the
+Reviewer on the default convention, temperature-0 revisions repeat
+the same wrong hypothesis, and passing train verification does not
+mean the lesson is right. We report that negative result rather
+than hiding it; templated/editorial lessons remain the measured
+path and lesson quality is the open problem. Three mapped Codeforces problems are worked
 end to end as WA case studies in `CF_CASE_STUDY.md` (166A Rank List,
 279B Books, 189A Cut Ribbon).
 The controlled deterministic
@@ -97,9 +107,16 @@ explicitly allows any model / MCP client.
 Conversations with reasoning traces (decision history), private
 memory → `memory_promote` → shared collective memory (the core
 mechanic), knowledgebase checklists + promoted-lesson recall via
-`knowledgebase_search`, versioned artifacts for solutions, structured
-attempt statistics, and token-usage tracking. The memory on/off
-experiment isolates exactly what shared memory buys: 0/20 → 20/20.
+`knowledgebase_search`, and versioned artifacts for solutions, all
+exercised live on the free tier. Structured attempt statistics are
+computed locally (`stats.py`) because Meko exposes no raw
+SQL/Postgres tool; token figures are a local chars/4 estimate
+(`track_token_usage` was called once in the Cloud smoke run to
+record such an estimate, not provider billing). The memory on/off
+experiment helps isolate what shared memory itself buys in this
+deterministic setting: 0/20 → 20/20 (real-model deltas, including
+where they are zero or negative, are reported above and in the
+README).
 
 ## Tech stack / tags
 
@@ -120,7 +137,7 @@ on top; no paid model is required to run the demo.
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 42 tests
+python3 -m unittest discover -s tests -v   # 44 tests
 python3 check_submission.py            # offline readiness check
 ```
 

@@ -7,12 +7,13 @@ mid-run free-tier cap (50 req/day) never loses completed families.
 20 families x (off, on) = 40 requests, inside the daily free cap.
 """
 import datetime, json, os, subprocess, sys, time
+from pathlib import Path
 sys.path.insert(0, ".")
 from model_eval import run
 from upsolve_memory.problems import FAMILIES
 
 MODEL = "liquid/lfm-3-1.7b:free"
-HELPER = "/home/hatch/workspace/custom-connectors/custom.openrouter/bin/chat.py"
+HELPER = os.environ.get("OPENROUTER_CHAT_HELPER", str(Path.home() / "workspace/custom-connectors/custom.openrouter/bin/chat.py"))
 RESULTS = "model_eval_results.json"
 
 

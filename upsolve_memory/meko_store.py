@@ -2,7 +2,7 @@
 
 Same interface as LocalMemoryStore, backed by the real Meko MCP server
 through the custom.meko connector helper
-(~/workspace/custom-connectors/custom.meko/bin/client.py).  The helper
+(path overridable via the MEKO_HELPER env var).  The helper
 holds no credential itself; Muse swaps the surrogate for the real
 API key only on approved requests to mcp.mekodata.ai.
 
@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import base64
 import json
+import math
+import os
 import re
 import subprocess
 import tempfile
@@ -24,8 +26,10 @@ from pathlib import Path
 
 from .memory_store import Memory, estimate_tokens
 
-DEFAULT_HELPER = (Path.home() / "workspace/custom-connectors"
-                  / "custom.meko/bin/client.py")
+DEFAULT_HELPER = Path(os.environ.get(
+    "MEKO_HELPER",
+    str(Path.home() / "workspace/custom-connectors"
+        / "custom.meko/bin/client.py")))
 FAMILY_PREFIX = re.compile(r"^\[upsolve-memory family=([a-z0-9_]+)\]\s*")
 
 
@@ -52,7 +56,8 @@ class MekoMemoryStore:
 
     def __init__(self, *, helper: Path = DEFAULT_HELPER,
                  agent_id: str = "muse:contextcon",
-                 datapack_id: str | None = None, runner=None):
+                 datapack_id: str | None = None, runner=None,
+                 conversation_id: str | None = None):
         self.helper = helper
         self.agent_id = agent_id
         self.datapack_id = datapack_id
@@ -62,7 +67,9 @@ class MekoMemoryStore:
         self.knowledge: list[dict] = []       # local-only, see module doc
         self.artifacts: dict[str, str] = {}   # name -> content_hash
         self.decision_traces: list[dict] = []
-        self._conversation_id: str | None = None
+        # Pre-set for read-only recall: reusing an existing conversation
+        # avoids a conversation_create write.
+        self._conversation_id: str | None = conversation_id
 
     # --- transport -----------------------------------------------------
     def _subprocess_runner(self, tool: str, arguments: dict):
@@ -268,6 +275,51 @@ class MekoMemoryStore:
         return {"memories": memories, "knowledge": [],
                 "slice_tokens": estimate_tokens(slice_text)
                 if slice_text else 0, "source": source, "raw": result}
+
+    def memory_search_scored(self, query: str, *,
+                             shared_only: bool = False):
+        """[(coverage, memory)] — same interface as LocalMemoryStore,
+        so agents.relevance_gate works unchanged on the Cloud backend.
+
+        Candidates come from context_search (promoted lessons live in
+        the KB; see preload_promoted). Coverage is then computed
+        locally with the same IDF-weighted symptom-term formula as
+        the local store, over the returned candidate slice only:
+        Meko's server-side hybrid ranking is opaque and returns no
+        per-term coverage, and a runner-up outside the returned slice
+        cannot be seen, so the gate's margin check is optimistic
+        here. shared_only is accepted for interface parity; KB recall
+        is shared memory by construction. One context_search call
+        (plus a preload fallback call only if the KB returns
+        nothing); no writes beyond the conversation the caller
+        already holds (pass conversation_id=... to avoid creating
+        one)."""
+        ctx = self.context_search(query)
+        memories = ctx["memories"]
+        q = set(re.findall(r"[a-z0-9_]+", query.lower()))
+        if not memories or not q:
+            return []
+        from collections import Counter
+        df: Counter = Counter()
+        doc_terms = []
+        for m in memories:
+            terms = set(re.findall(r"[a-z0-9_]+", m.text.lower())) | set(m.tags)
+            doc_terms.append(terms)
+            df.update(terms)
+        n = len(memories)
+        weight = {t: math.log((n + 1) / (df[t] + 1)) + 1.0 for t in q}
+        total = sum(weight.values()) or 1.0
+        scored = []
+        seen = set()
+        for m, terms in zip(memories, doc_terms):
+            key = (m.id, m.text)
+            if key in seen:
+                continue
+            seen.add(key)
+            cov = sum(weight[t] for t in q & terms) / total
+            if cov:
+                scored.append((cov, m))
+        return sorted(scored, key=lambda x: -x[0])
 
     def track_token_usage(self, name: str, input_tokens: int,
                           output_tokens: int) -> None:

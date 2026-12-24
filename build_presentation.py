@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render PRESENTATION.pdf (11 slides, 16:9) from the verified numbers.
-Numbers: 2026-12-22 20-family benchmark/pipeline run. Re-run benchmark
+Numbers: 20-family benchmark/pipeline + recorded real-model results
+through 2026-12-24 (incl. negative extraction v3). Re-run benchmark
 before final export; if numbers move, update here + PRESENTATION.md."""
 import textwrap
 import matplotlib
@@ -101,8 +102,8 @@ SLIDES = [
    "@@BARS",
    "##Training 0% (0/20) · Transfer off 0% · Transfer on 100%",
    "##Recall precision 100% · Slice ~145 vs full ~1,718 tokens (91.6% saved, 11.9x)",
-   "Textbook: 17/20 vs 17/20; LFM hard 4/8→5/8 (n=8); Qwen 15/16 — no gain claimed.",
-   "Private (24): 3/24→19/24 on+gate. Extracted lessons 3/12. CF cases 166A/279B/189A."]),
+   "Textbook 17/20 vs 17/20; hard 4/8→5/8; Qwen+gate 15/16 — no gain claimed.",
+   "Private 3/24→19/24; extracted 3/12; v3 fix 1/12 (negative). CF cases 166A/279B/189A."]),
  ("Shared-datapack pipeline", [
    "One datapack, all 20 families, three agents:",
    "Transfer: 0/20 memory-off vs 20/20 memory-on",
@@ -111,16 +112,16 @@ SLIDES = [
    "Structured stats: per-family pass rates, mistake distribution (40 failed attempts, 0 with memory on), token savings."]),
  ("A real Meko semantics finding", [
    "memory_promote moves a lesson out of the private mem0 store into the datapack knowledge base — promoted lessons are recalled with knowledgebase_search (explicit datapack_id), not memory_search.",
-   "Verified live on Meko Cloud (free tier, no card): conversations, decision traces, memory_add/promote, KB upload + indexing, KB recall, artifact_put/get, track_token_usage.",
-   "All 20 lessons in Cloud (round 3, 2026-12-22); KB indexed; recall 8/8. Self-learning: 20/20 weak searches -> 20/20 closed."]),
+   "Spot-checked live on Meko Cloud (free tier, no card): conversations, decision traces, memory_add/promote, KB upload + indexing, KB recall, artifact_put/get; track_token_usage called once recording a local estimate.",
+   "All 20 lessons in Cloud (round 3, 2026-12-22); KB indexed; recall verified per round 15 lessons (3+4+8, latest 8/8). Self-learning: 20/20 weak -> 20/20 closed."]),
  ("Why it wins the rubric", [
    "##Meko use (30%) — every context part: conversations, private→shared memory, KB, artifacts, traces, token tracking",
    "##Impact (25%) — upsolving is a daily routine; shared memory means never solving it twice",
-   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 42 tests",
-   "##Innovation (15%) — failure-as-curriculum across agents + promote→KB finding",
+   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 44 tests",
+   "##Innovation (15%) — failure-as-curriculum + promote→KB recall finding",
    "##Presentation (10%) — one story: fail → promote → pass"]),
  ("Try it", [
-   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 42 tests, no key needed`",
+   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 44 tests, no key needed`",
    "Any model / MCP client can sit on top; the memory contract stays.",
    "##Upsolve Memory — remember everything, repeat nothing."]),
 ]

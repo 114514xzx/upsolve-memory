@@ -1,5 +1,14 @@
 # Demo video narration (<5:00, English)
 
+> **Superseded (2026-12-24).** The finished film is `demo.mp4`
+> (3:12); its actual spoken text is `demo.srt`, which differs from
+> this draft (the film adds the first private-convention run, 9/12,
+> and predates extraction v2/v3: extracted 3/12, v3 fix attempt
+> 1/12). The film's "all twenty lessons recall-verified" line is
+> also looser than the precise claim: 15 lessons recall-verified
+> across seed rounds (3+4+8, latest 8/8). `check_narration.py`
+> still validates this draft's timing only.
+
 Spoken text validated by `python3 check_narration.py`: speech at a
 calm 150 wpm fits every segment window with ≥25% headroom, total
 window 5:00. Numbers match the 2026-12-22 20-family

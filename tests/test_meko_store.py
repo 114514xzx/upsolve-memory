@@ -1,4 +1,5 @@
 import base64
+import json
 import unittest
 
 from upsolve_memory.meko_store import MekoMemoryStore, _parse_result
@@ -85,6 +86,38 @@ class MekoStoreTest(unittest.TestCase):
         self.store.memory_add("b", ("dp_base_case",), "reviewer")
         self.assertEqual(self.store.call_counts["memory_add"], 2)
         self.assertEqual(self.store.call_counts["conversation_create"], 1)
+
+    def test_memory_search_scored_gate_interface(self):
+        # Same interface agents.relevance_gate uses on the local store;
+        # candidates come from context_search (KB), coverage local.
+        from upsolve_memory.agents import relevance_gate
+        store = MekoMemoryStore(datapack_id="dp-1", runner=self.runner,
+                                conversation_id="conv-existing")
+        scored = store.memory_search_scored(
+            "knapsack capacity iterate reverse", shared_only=True)
+        self.assertEqual(scored[0][1].tags, ("knapsack_item_reuse",))
+        self.assertGreater(scored[0][0], 0.30)
+        injected, info = relevance_gate(
+            store, "knapsack capacity iterate reverse")
+        self.assertEqual([m.tags for m in injected],
+                         [("knapsack_item_reuse",)])
+        self.assertEqual(info["decision"], "inject_top1")
+        # Existing conversation reused: no conversation_create write.
+        self.assertNotIn("conversation_create",
+                         [c[0] for c in self.runner.calls])
+
+    def test_cloud_recall_cap_and_redaction(self):
+        from upsolve_memory.pipeline import run_cloud_recall
+        store = MekoMemoryStore(datapack_id="dp-1", runner=self.runner,
+                                conversation_id="conv-existing")
+        out = run_cloud_recall(["knapsack_item_reuse"], store=store)
+        self.assertTrue(out["knapsack_item_reuse"]["hit"])
+        self.assertNotIn("dp-1", json.dumps(out))
+        self.assertNotIn("conv-existing", json.dumps(out))
+        with self.assertRaises(ValueError):
+            run_cloud_recall(["knapsack_item_reuse"] * 9, store=store)
+        with self.assertRaises(ValueError):
+            run_cloud_recall(["nope"], store=store)
 
     def test_parse_result_unwraps_mcp_content(self):
         payload = _parse_result(

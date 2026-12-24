@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-import datetime,json,subprocess,sys,time
+import datetime, os,json,subprocess,sys,time
+from pathlib import Path
 sys.path.insert(0,".")
 from upsolve_memory.agents import ModelBackedSolver,Reviewer
 from upsolve_memory.hard_problems import HARD_FAMILIES
 from upsolve_memory.memory_store import LocalMemoryStore
 from upsolve_memory.problems import FAMILIES
 MODEL="deepseek-ai/DeepSeek-V4-Pro-0813"
-HELPER="/home/hatch/workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"
+HELPER=os.environ.get("NEBIUS_CHAT_HELPER", str(Path.home() / "workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"))
 usage={"prompt_tokens":0,"completion_tokens":0,"calls":0}
 def generate(prompt):
  payload={"model":MODEL,"temperature":0,"max_tokens":4000,"messages":[{"role":"user","content":prompt+"\nReturn ONLY Python code, no explanation."}]}

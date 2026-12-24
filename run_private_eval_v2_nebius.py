@@ -4,7 +4,8 @@ Protocol: PRIVATE_EVAL.md expansion section (pre-registered 2026-12-24
 before run). 12 new families: session A train, Reviewer model extracts
 a lesson from statement+code+first failing test, session B transfer
 off vs on+gate (templated store) vs on+gate (extracted store)."""
-import datetime, json, subprocess, sys, time
+import datetime, os, json, subprocess, sys, time
+from pathlib import Path
 sys.path.insert(0, ".")
 from upsolve_memory.agents import relevance_gate
 from upsolve_memory.memory_store import LocalMemoryStore
@@ -12,7 +13,7 @@ from upsolve_memory.private_problems import PRIVATE, PRIVATE_V2
 from upsolve_memory.problems import LESSONS, run_tests
 
 MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507"
-HELPER = "/home/hatch/workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"
+HELPER = os.environ.get("NEBIUS_CHAT_HELPER", str(Path.home() / "workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"))
 usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
 
 def generate(prompt, suffix="\nReturn ONLY Python code, no explanation."):

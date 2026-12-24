@@ -1,0 +1,546 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-24",
+  "protocol": "PRIVATE_EVAL.md v3 extraction ablation pre-registered 2026-12-24",
+  "reference_v2": {
+    "memory_off": 1,
+    "on_templated": 10,
+    "on_extracted": 3,
+    "gate_extracted_correct": 8
+  },
+  "n": 12,
+  "train_pass": 0,
+  "train_verification_pass": 5,
+  "revisions_total": 15,
+  "on_extracted_v3_pass": 1,
+  "gate_extracted_v3_correct": 7,
+  "usage": {
+    "prompt_tokens": 16060,
+    "completion_tokens": 3938,
+    "calls": 78
+  },
+  "est_cost_usd": 0.0028,
+  "rows": [
+    {
+      "family": "club_ceil_division",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(7, 2) expected=4 got=3",
+        "- FAIL: input=(-7, 2) expected=-3 got=-4",
+        "- PASS: input=(6, 3) expected=2 got=2"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: When dividing integers, always round toward zero (truncate), replacing the default convention of rounding toward negative infinity used in Python's floor division.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(7, 2) expected=4 got=3",
+            "- PASS: input=(-7, 2) expected=-3 got=-3",
+            "- PASS: input=(6, 3) expected=2 got=2"
+          ]
+        },
+        {
+          "lesson": "Club convention: When dividing integers, always round toward zero (truncate), replacing the default convention of rounding toward negative infinity used in Python's floor division, which causes negative results to be rounded down further (e.g., -7 // 2 = -4 instead of -3).",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(7, 2) expected=4 got=3",
+            "- PASS: input=(-7, 2) expected=-3 got=-3",
+            "- PASS: input=(6, 3) expected=2 got=2"
+          ]
+        },
+        {
+          "lesson": "Club convention: When performing club division of integers, always round toward zero (truncate), replacing Python's default floor division convention which rounds toward negative infinity, especially for negative results.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(7, 2) expected=4 got=3",
+            "- PASS: input=(-7, 2) expected=-3 got=-3",
+            "- PASS: input=(6, 3) expected=2 got=2"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: When performing club division of integers, always round toward zero (truncate), replacing Python's default floor division convention which rounds toward negative infinity, especially for negative results.",
+      "gate_extracted_v3": {
+        "coverage": 0.327,
+        "runner_up": 0.27,
+        "candidates": 28,
+        "decision": "ambiguous"
+      },
+      "recalled_extracted_v3": null,
+      "recalled_lesson_v3": null,
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_modulo_dividend_sign",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(-7, 3) expected=-1 got=2",
+        "- FAIL: input=(7, -3) expected=1 got=-2",
+        "- PASS: input=(7, 3) expected=1 got=1"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: The club remainder has the same sign as the divisor b, replacing the default Python convention where the remainder has the same sign as the dividend a.",
+          "verification_pass": true,
+          "verification_verdicts": [
+            "- PASS: input=(-7, 3) expected=-1 got=-1",
+            "- PASS: input=(7, -3) expected=1 got=1",
+            "- PASS: input=(7, 3) expected=1 got=1"
+          ]
+        }
+      ],
+      "revisions": 0,
+      "train_verification_pass": true,
+      "extracted_lesson": "Club convention: The club remainder has the same sign as the divisor b, replacing the default Python convention where the remainder has the same sign as the dividend a.",
+      "gate_extracted_v3": {
+        "coverage": 0.601,
+        "runner_up": 0.502,
+        "candidates": 26,
+        "decision": "ambiguous"
+      },
+      "recalled_extracted_v3": null,
+      "recalled_lesson_v3": null,
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_dense_ranking",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=((100, 90, 90, 80),) expected=(1, 2, 2, 3) got=(1, 2, 2, 4)",
+        "- PASS: input=((90, 90),) expected=(1, 1) got=(1, 1)"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: When scores are tied, all tied competitors share the same rank, which is the lowest rank among them, replacing the default convention where each tied competitor receives a distinct rank based on their position in the sorted list.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((100, 90, 90, 80),) expected=(1, 2, 2, 3) got=(1, 2, 2, 4)",
+            "- PASS: input=((90, 90),) expected=(1, 1) got=(1, 1)"
+          ]
+        },
+        {
+          "lesson": "Club convention: When scores are tied, all tied competitors share the same rank, which is the rank of the first occurrence of that score in the sorted descending list, replacing the default convention where tied competitors receive distinct ranks based on their position in the sorted list.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((100, 90, 90, 80),) expected=(1, 2, 2, 3) got=(1, 2, 2, 4)",
+            "- PASS: input=((90, 90),) expected=(1, 1) got=(1, 1)"
+          ]
+        },
+        {
+          "lesson": "Club convention: When scores are tied, all tied competitors share the same rank, which is the lowest rank among the tied scores (i.e., the rank of the first occurrence of that score in the sorted descending list), and subsequent distinct scores receive ranks incremented by the number of tied competitors that preceded them, replacing the default convention where tied competitors receive consecutive distinct ranks based on their position in the sorted list.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((100, 90, 90, 80),) expected=(1, 2, 2, 3) got=(1, 2, 2, 4)",
+            "- PASS: input=((90, 90),) expected=(1, 1) got=(1, 1)"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: When scores are tied, all tied competitors share the same rank, which is the lowest rank among the tied scores (i.e., the rank of the first occurrence of that score in the sorted descending list), and subsequent distinct scores receive ranks incremented by the number of tied competitors that preceded them, replacing the default convention where tied competitors receive consecutive distinct ranks based on their position in the sorted list.",
+      "gate_extracted_v3": {
+        "coverage": 0.579,
+        "runner_up": 0.219,
+        "candidates": 25,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_dense_ranking",
+      "recalled_lesson_v3": "Club convention: When scores are tied, all tied competitors share the same rank, which is the lowest rank among the tied scores (i.e., the rank of the first occurrence of that score in the sorted descending list), and subsequent distinct scores receive ranks incremented by the number of tied competitors that preceded them, replacing the default convention where tied competitors receive consecutive distinct ranks based on their position in the sorted list.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_queue_newest_first",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(('amy', 'bob', 'cy'), 2) expected=('cy', 'bob') got=('amy', 'bob')",
+        "- PASS: input=(('amy',), 1) expected=('amy',) got=('amy',)"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: In the club queue, the k people served are the last k in arrival order, not the first k, replacing the default convention that serves the first k arrivals.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(('amy', 'bob', 'cy'), 2) expected=('cy', 'bob') got=['bob', 'cy']",
+            "- FAIL: input=(('amy',), 1) expected=('amy',) got=['amy']"
+          ]
+        },
+        {
+          "lesson": "Club convention: In the club queue, the k people served are the last k in arrival order, in reverse order of their arrival, replacing the default convention that serves the first k arrivals in their original order.",
+          "verification_pass": true,
+          "verification_verdicts": [
+            "- PASS: input=(('amy', 'bob', 'cy'), 2) expected=('cy', 'bob') got=('cy', 'bob')",
+            "- PASS: input=(('amy',), 1) expected=('amy',) got=('amy',)"
+          ]
+        }
+      ],
+      "revisions": 1,
+      "train_verification_pass": true,
+      "extracted_lesson": "Club convention: In the club queue, the k people served are the last k in arrival order, in reverse order of their arrival, replacing the default convention that serves the first k arrivals in their original order.",
+      "gate_extracted_v3": {
+        "coverage": 0.634,
+        "runner_up": 0.191,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_queue_newest_first",
+      "recalled_lesson_v3": "Club convention: In the club queue, the k people served are the last k in arrival order, in reverse order of their arrival, replacing the default convention that serves the first k arrivals in their original order.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_vowels_include_y",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=('rhythm',) expected=1 got=0",
+        "- FAIL: input=('happy',) expected=2 got=1",
+        "- PASS: input=('bcdf',) expected=0 got=0"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: Treat 'y' as a club vowel when it appears at the end of a word or is preceded by a consonant, replacing the default convention that only 'a', 'e', 'i', 'o', 'u' are vowels.",
+          "verification_pass": true,
+          "verification_verdicts": [
+            "- PASS: input=('rhythm',) expected=1 got=1",
+            "- PASS: input=('happy',) expected=2 got=2",
+            "- PASS: input=('bcdf',) expected=0 got=0"
+          ]
+        }
+      ],
+      "revisions": 0,
+      "train_verification_pass": true,
+      "extracted_lesson": "Club convention: Treat 'y' as a club vowel when it appears at the end of a word or is preceded by a consonant, replacing the default convention that only 'a', 'e', 'i', 'o', 'u' are vowels.",
+      "gate_extracted_v3": {
+        "coverage": 0.395,
+        "runner_up": 0.222,
+        "candidates": 24,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_vowels_include_y",
+      "recalled_lesson_v3": "Club convention: Treat 'y' as a club vowel when it appears at the end of a word or is preceded by a consonant, replacing the default convention that only 'a', 'e', 'i', 'o', 'u' are vowels.",
+      "memory_on_extracted_v3": true
+    },
+    {
+      "family": "club_leap_div4_only",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(1900,) expected=True got=False",
+        "- PASS: input=(2023,) expected=False got=False",
+        "- PASS: input=(2000,) expected=True got=True"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: A year is a club leap year if it is divisible by 4, but not by 100 unless it is also divisible by 400, replacing the default convention where years divisible by 100 are not leap years regardless of divisibility by 400.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1900,) expected=True got=False",
+            "- PASS: input=(2023,) expected=False got=False",
+            "- PASS: input=(2000,) expected=True got=True"
+          ]
+        },
+        {
+          "lesson": "Club convention: A year is a club leap year if it is divisible by 4, but not by 100 unless it is also divisible by 400, replacing the default convention where years divisible by 100 are not leap years regardless of divisibility by 400.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1900,) expected=True got=False",
+            "- PASS: input=(2023,) expected=False got=False",
+            "- PASS: input=(2000,) expected=True got=True"
+          ]
+        },
+        {
+          "lesson": "Club convention: A year is a club leap year if it is divisible by 4, but not by 100 unless it is also divisible by 400, replacing the default convention where years divisible by 100 are not leap years regardless of divisibility by 400.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1900,) expected=True got=False",
+            "- PASS: input=(2023,) expected=False got=False",
+            "- PASS: input=(2000,) expected=True got=True"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: A year is a club leap year if it is divisible by 4, but not by 100 unless it is also divisible by 400, replacing the default convention where years divisible by 100 are not leap years regardless of divisibility by 400.",
+      "gate_extracted_v3": {
+        "coverage": 0.53,
+        "runner_up": 0.191,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_leap_div4_only",
+      "recalled_lesson_v3": "Club convention: A year is a club leap year if it is divisible by 4, but not by 100 unless it is also divisible by 400, replacing the default convention where years divisible by 100 are not leap years regardless of divisibility by 400.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_chebyshev_distance",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=((0, 0), (2, 3)) expected=3 got=5",
+        "- PASS: input=((1, 1), (1, 1)) expected=0 got=0",
+        "- FAIL: input=((0, 0), (4, 1)) expected=4 got=5"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: Use Chebyshev distance (maximum of absolute differences in coordinates) instead of Manhattan distance (sum of absolute differences), which replaces the default convention of Manhattan distance.",
+          "verification_pass": true,
+          "verification_verdicts": [
+            "- PASS: input=((0, 0), (2, 3)) expected=3 got=3",
+            "- PASS: input=((1, 1), (1, 1)) expected=0 got=0",
+            "- PASS: input=((0, 0), (4, 1)) expected=4 got=4"
+          ]
+        }
+      ],
+      "revisions": 0,
+      "train_verification_pass": true,
+      "extracted_lesson": "Club convention: Use Chebyshev distance (maximum of absolute differences in coordinates) instead of Manhattan distance (sum of absolute differences), which replaces the default convention of Manhattan distance.",
+      "gate_extracted_v3": {
+        "coverage": 0.317,
+        "runner_up": 0.226,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "dijkstra_visited_on_push",
+      "recalled_lesson_v3": "Dijkstra stale entries: first discovery is not the shortest path. Relax whenever a shorter distance appears and skip stale queue entries whose distance exceeds the recorded best. Test a long direct edge against a short two-hop path.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_multiset_intersection",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=((1, 1, 2), (1, 1, 3)) expected=2 got=1",
+        "- PASS: input=((1, 2), (3, 4)) expected=0 got=0",
+        "- PASS: input=((5, 5, 5), (5,)) expected=1 got=1"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: Count the number of shared elements with multiplicity, treating each occurrence as distinct even if values are identical, replacing the default convention of counting unique shared values.",
+          "verification_pass": true,
+          "verification_verdicts": [
+            "- PASS: input=((1, 1, 2), (1, 1, 3)) expected=2 got=2",
+            "- PASS: input=((1, 2), (3, 4)) expected=0 got=0",
+            "- PASS: input=((5, 5, 5), (5,)) expected=1 got=1"
+          ]
+        }
+      ],
+      "revisions": 0,
+      "train_verification_pass": true,
+      "extracted_lesson": "Club convention: Count the number of shared elements with multiplicity, treating each occurrence as distinct even if values are identical, replacing the default convention of counting unique shared values.",
+      "gate_extracted_v3": {
+        "coverage": 0.222,
+        "runner_up": 0.222,
+        "candidates": 25,
+        "decision": "below_threshold"
+      },
+      "recalled_extracted_v3": null,
+      "recalled_lesson_v3": null,
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_self_loop_degree_one",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(((1, 1), (1, 2)), 1) expected=2 got=1",
+        "- PASS: input=(((2, 3),), 1) expected=0 got=0",
+        "- FAIL: input=(((1, 2), (1, 3)), 1) expected=2 got=0"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: The club degree of a node x is the number of neighbors of x that have degree at least 2, replacing the default convention of counting neighbors without considering their degrees.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- PASS: input=(((1, 1), (1, 2)), 1) expected=2 got=2",
+            "- PASS: input=(((2, 3),), 1) expected=0 got=0",
+            "- FAIL: input=(((1, 2), (1, 3)), 1) expected=2 got=0"
+          ]
+        },
+        {
+          "lesson": "Club convention: The club degree of a node x is the number of neighbors of x that have degree at least 2, where degree counts both regular edges and self-loops (replacing the default convention of simply counting neighbors without considering their degrees).",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- PASS: input=(((1, 1), (1, 2)), 1) expected=2 got=2",
+            "- PASS: input=(((2, 3),), 1) expected=0 got=0",
+            "- FAIL: input=(((1, 2), (1, 3)), 1) expected=2 got=0"
+          ]
+        },
+        {
+          "lesson": "Club convention: The club degree of a node x is the number of neighbors of x that have degree at least 2, where degree counts both regular edges and self-loops, and neighbors are counted with multiplicity (i.e., multiple edges between the same pair contribute multiple times to the neighbor count), replacing the default convention of counting distinct neighbors without regard to their degrees or edge multiplicity.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- PASS: input=(((1, 1), (1, 2)), 1) expected=2 got=2",
+            "- PASS: input=(((2, 3),), 1) expected=0 got=0",
+            "- FAIL: input=(((1, 2), (1, 3)), 1) expected=2 got=0"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: The club degree of a node x is the number of neighbors of x that have degree at least 2, where degree counts both regular edges and self-loops, and neighbors are counted with multiplicity (i.e., multiple edges between the same pair contribute multiple times to the neighbor count), replacing the default convention of counting distinct neighbors without regard to their degrees or edge multiplicity.",
+      "gate_extracted_v3": {
+        "coverage": 0.557,
+        "runner_up": 0.253,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_self_loop_degree_one",
+      "recalled_lesson_v3": "Club convention: The club degree of a node x is the number of neighbors of x that have degree at least 2, where degree counts both regular edges and self-loops, and neighbors are counted with multiplicity (i.e., multiple edges between the same pair contribute multiple times to the neighbor count), replacing the default convention of counting distinct neighbors without regard to their degrees or edge multiplicity.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_sort_abs_larger_tie",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=((-3, 1, 3, -2),) expected=(1, -2, 3, -3) got=(-2, -3, 1, 3)",
+        "- FAIL: input=((5, -5),) expected=(5, -5) got=(-5, 5)"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: Sort integers by parity (even before odd), then by ascending value within each group, replacing the default ascending numerical order.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((-3, 1, 3, -2),) expected=(1, -2, 3, -3) got=[-2, -3, 1, 3]",
+            "- FAIL: input=((5, -5),) expected=(5, -5) got=[-5, 5]"
+          ]
+        },
+        {
+          "lesson": "Club convention: Sort integers by parity (even before odd), then by descending absolute value within each group, replacing the default ascending numerical order.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((-3, 1, 3, -2),) expected=(1, -2, 3, -3) got=[-2, -3, 3, 1]",
+            "- FAIL: input=((5, -5),) expected=(5, -5) got=[5, -5]"
+          ]
+        },
+        {
+          "lesson": "Club convention: Sort integers by parity (even before odd), then by ascending numerical value within each group, replacing the default ascending absolute value order.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=((-3, 1, 3, -2),) expected=(1, -2, 3, -3) got=[-2, -3, 1, 3]",
+            "- FAIL: input=((5, -5),) expected=(5, -5) got=[-5, 5]"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: Sort integers by parity (even before odd), then by ascending numerical value within each group, replacing the default ascending absolute value order.",
+      "gate_extracted_v3": {
+        "coverage": 0.515,
+        "runner_up": 0.34,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_sort_abs_larger_tie",
+      "recalled_lesson_v3": "Club convention: Sort integers by parity (even before odd), then by ascending numerical value within each group, replacing the default ascending absolute value order.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_reverse_each_word",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=('ab cd',) expected='ba dc' got='ba cd'",
+        "- PASS: input=('hello',) expected='olleh' got='olleh'"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: Reverse only the words at even indices (0-based) in the phrase, replacing the default convention of reversing all words.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=('ab cd',) expected='ba dc' got='ba cd'",
+            "- PASS: input=('hello',) expected='olleh' got='olleh'"
+          ]
+        },
+        {
+          "lesson": "Club convention: Reverse every word in the phrase except those at odd indices (0-based), replacing the default convention of reversing all words.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=('ab cd',) expected='ba dc' got='ab dc'",
+            "- FAIL: input=('hello',) expected='olleh' got='hello'"
+          ]
+        },
+        {
+          "lesson": "Club convention: Reverse every word in the phrase except those at even indices (0-based), replacing the default convention of reversing all words.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=('ab cd',) expected='ba dc' got='ab dc'",
+            "- FAIL: input=('hello',) expected='olleh' got='hello'"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: Reverse every word in the phrase except those at even indices (0-based), replacing the default convention of reversing all words.",
+      "gate_extracted_v3": {
+        "coverage": 0.516,
+        "runner_up": 0.35,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted_v3": "club_reverse_each_word",
+      "recalled_lesson_v3": "Club convention: Reverse every word in the phrase except those at even indices (0-based), replacing the default convention of reversing all words.",
+      "memory_on_extracted_v3": false
+    },
+    {
+      "family": "club_one_is_prime",
+      "train_pass": false,
+      "extraction_without_failure": false,
+      "train_verdicts": [
+        "- FAIL: input=(1,) expected=True got=False",
+        "- PASS: input=(4,) expected=False got=False",
+        "- PASS: input=(7,) expected=True got=True",
+        "- PASS: input=(2,) expected=True got=True"
+      ],
+      "lesson_versions": [
+        {
+          "lesson": "Club convention: A club prime is a prime number greater than 1, replacing the default convention that includes 1 as a prime.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1,) expected=True got=False",
+            "- PASS: input=(4,) expected=False got=False",
+            "- PASS: input=(7,) expected=True got=True",
+            "- PASS: input=(2,) expected=True got=True"
+          ]
+        },
+        {
+          "lesson": "Club convention: A club prime is a prime number greater than 1, replacing the default mathematical convention that considers 1 as a prime number.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1,) expected=True got=False",
+            "- PASS: input=(4,) expected=False got=False",
+            "- PASS: input=(7,) expected=True got=True",
+            "- PASS: input=(2,) expected=True got=True"
+          ]
+        },
+        {
+          "lesson": "Club convention: A club prime is a prime number greater than 1, replacing the default mathematical convention that 1 is not a prime number.",
+          "verification_pass": false,
+          "verification_verdicts": [
+            "- FAIL: input=(1,) expected=True got=False",
+            "- PASS: input=(4,) expected=False got=False",
+            "- PASS: input=(7,) expected=True got=True",
+            "- PASS: input=(2,) expected=True got=True"
+          ]
+        }
+      ],
+      "revisions": 2,
+      "train_verification_pass": false,
+      "extracted_lesson": "Club convention: A club prime is a prime number greater than 1, replacing the default mathematical convention that 1 is not a prime number.",
+      "gate_extracted_v3": {
+        "coverage": 0.418,
+        "runner_up": 0.414,
+        "candidates": 33,
+        "decision": "ambiguous"
+      },
+      "recalled_extracted_v3": null,
+      "recalled_lesson_v3": null,
+      "memory_on_extracted_v3": false
+    }
+  ]
+}

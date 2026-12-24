@@ -319,7 +319,7 @@ def scene_arch(d, t):  # 117.4 - 149.4
             for j, ln in enumerate(name.split("\n")):
                 text(d, (x, y - 28 + j * 52), ln, 36, INK, True,
                      anchor="mm", alpha=p)
-        text(d, (960, 1020), "all 20 lessons promoted + recall-verified on Meko Cloud free tier",
+        text(d, (960, 1020), "20 lessons promoted on Meko Cloud free tier (15 recall-verified, rounds 3+4+8)"  # precise claim; shipped demo.mp4 predates this wording, see SUBMISSION.md,
              36, MUT, anchor="mm", alpha=ease(seg(t, 129, 130.4)))
         return
     # self-learning replay

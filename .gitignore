@@ -4,3 +4,5 @@ cloud_seed_report.json
 cloud_smoke_report.json
 pipeline_report.json
 .env
+# redacted evidence is publishable; raw reports above stay ignored
+!cloud_evidence.json

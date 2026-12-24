@@ -1,5 +1,16 @@
 # Demo script outline (<5 min, ContextCon submission video)
 
+> **Superseded as a recording script (2026-12-24).** The finished
+> film is `demo.mp4` (3:12, built by `build_demo_video.py`, subtitles
+> `demo.srt` — the .srt is authoritative for what the film actually
+> says). This outline predates the private-convention runs, the
+> relevance gate and extraction v2/v3, and the film itself predates
+> v2/v3 (it reports the first private run, 9/12) and says all 20
+> lessons were recall-verified, where the precise claim is 15
+> recall-verified across seed rounds (3+4+8, latest 8/8). Current
+> numbers live in README/PRESENTATION.md; re-cutting the film to
+> match is an open pre-submission decision (see SUBMISSION.md).
+
 Target: judges scoring Meko use 30% / Impact 25% / Technical 20% /
 Innovation 15% / Presentation 10%. One story, real numbers on screen.
 Numbers below match the 2026-12-22 20-family benchmark/pipeline output;

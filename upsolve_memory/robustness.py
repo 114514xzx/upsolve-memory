@@ -11,12 +11,15 @@ crutch:
   (b) raw statement query — title + statement only, no family tag,
   what a Solver could ask before knowing anything.  Mode (b) is the
   honest weak spot of keyword ranking; Meko's server-side hybrid
-  (semantic) search is the production path and was verified live.
+  (semantic) search is the intended production path; Cloud recall was
+spot-checked per seed round (15 lessons verified across rounds
+3+4+8, latest 8/8), which is not a benchmark of hybrid ranking.
 - We report top-1 / top-3 hit rate and precision@3, plus the token
   size of the top-3 slice an agent would really receive.
 
 Local and deterministic; mirrors what knowledgebase_search ranking
-must do on Meko Cloud (verified live for the 20 real lessons).
+must do on Meko Cloud (spot-checked live for 15 of the 20 lessons
+across seed rounds; see cloud_evidence.json).
 """
 from __future__ import annotations
 

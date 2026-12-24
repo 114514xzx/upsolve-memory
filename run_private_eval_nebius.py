@@ -5,7 +5,8 @@ Reviewer promotes templated convention lessons into one shared store
 with the 20 textbook lessons as distractors; phase 2 stateless
 transfer attempts memory off vs on+gate (session B). No example in
 prompts (it would leak the convention)."""
-import datetime, json, subprocess, sys, time
+import datetime, os, json, subprocess, sys, time
+from pathlib import Path
 sys.path.insert(0, ".")
 from upsolve_memory.agents import relevance_gate
 from upsolve_memory.memory_store import LocalMemoryStore
@@ -13,7 +14,7 @@ from upsolve_memory.private_problems import PRIVATE
 from upsolve_memory.problems import LESSONS, run_tests
 
 MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507"
-HELPER = "/home/hatch/workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"
+HELPER = os.environ.get("NEBIUS_CHAT_HELPER", str(Path.home() / "workspace/custom-connectors/custom.nebius-token-factory/bin/chat.py"))
 usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
 
 def generate(prompt):

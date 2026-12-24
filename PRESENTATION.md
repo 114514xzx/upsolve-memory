@@ -16,10 +16,11 @@ queues practice by weak tag.
 ContextCon: Remember Everything · Built with AI assistance (Muse),
 as the rules explicitly allow any model / MCP client.
 
-<!-- Numbers on every slide match the 2026-12-22 20-family benchmark /
-pipeline run. Re-run `python3 -m upsolve_memory.benchmark` and
-`python3 -m upsolve_memory.pipeline` before exporting the final PDF;
-if numbers moved, update this deck and DEMO_SCRIPT.md together. -->
+<!-- Numbers match the 20-family benchmark/pipeline run and the
+recorded real-model results through 2026-12-24 (incl. the negative
+extraction v3). Re-run benchmark/pipeline before exporting the final
+PDF; if numbers moved, update this deck and build_presentation.py
+together. -->
 
 ---
 
@@ -119,11 +120,17 @@ house conventions a model cannot guess, two runs of 12 — transfer
 **3/24 memory-off → 19/24 memory-on+gate** (second run 1/12 → 10/12;
 right lesson 23/24). Model-extracted lessons (Reviewer writes the
 lesson from one failing test): only 3/12 — lesson quality is the
-bottleneck, disclosed. Real CF WA case studies: CF_CASE_STUDY.md
-(166A / 279B / 189A).
+bottleneck, disclosed. Extraction-fix attempt v3 (all verdicts +
+default-vs-club contrast + verification loop, pre-registered):
+**1/12, worse than v2** (verification passed 5/12, gate 7/12,
+78 calls, ~$0.0028) — contrast seems to anchor on the default,
+temperature-0 revisions repeat the same wrong hypothesis, and
+verification passing ≠ lesson right. Negative result, not hidden.
+Real CF WA case studies: CF_CASE_STUDY.md (166A / 279B / 189A).
 
-Local chars/4 token estimate; Cloud leg re-measures with
-`track_token_usage`.
+Local chars/4 token estimate (not provider billing;
+`track_token_usage` was called once in the Cloud smoke run to record
+such an estimate, not to re-measure the saving).
 
 ---
 
@@ -145,13 +152,15 @@ One datapack, all 20 families, three agents:
 the datapack knowledge base** — so promoted lessons are recalled with
 `knowledgebase_search` (explicit `datapack_id`), not `memory_search`.
 
-- Verified live on Meko Cloud (free tier, no card): conversations,
-  decision traces, `memory_add`/`memory_promote`, KB document upload
-  + indexing, `knowledgebase_search` recall, `artifact_put/get`,
-  `track_token_usage`.
+- Spot-checked live on Meko Cloud (free tier, no card):
+  conversations, decision traces, `memory_add`/`memory_promote`, KB
+  document upload + indexing, `knowledgebase_search` recall,
+  `artifact_put/get`, one `track_token_usage` call recording a local
+  estimate (redacted evidence: `cloud_evidence.json`).
 - All 20 family lessons promoted in Cloud (seed round 3,
   2026-12-22); 20-checklist KB document uploaded and indexed; recall
-  verified 8/8 for the newest families via `knowledgebase_search`.
+  verified per seed round for 15 lessons (3+4+8, latest 8/8) via
+  `knowledgebase_search` — not all 20 in one sweep.
 - Self-learning loop (local mirror of `selflearning_*`): 20/20 weak
   searches before the lesson, 20/20 closed after promote.
 - Fallback: `memory_get_all(promoted=true)` preload.
@@ -165,7 +174,7 @@ the datapack knowledge base** — so promoted lessons are recalled with
 - **Impact (25%)** — upsolving is a daily routine for competitive
   programmers; shared memory means never solving it twice.
 - **Technical (20%)** — controlled on/off experiment, deterministic
-  core (no paid model), same interface local and Cloud, 42 tests.
+  core (no paid model), same interface local and Cloud, 44 tests.
 - **Innovation (15%)** — failure-as-curriculum across agents, plus
   the promote→KB recall finding.
 - **Presentation (10%)** — one story: fail → promote → pass.
@@ -179,7 +188,7 @@ python3 demo.py                        # fail -> promote -> pass
 python3 -m upsolve_memory.benchmark    # 20-family experiment
 python3 -m upsolve_memory.pipeline     # 3-agent shared datapack
 python3 build_demo_page.py             # static demo page
-python3 -m unittest discover -s tests  # 42 tests, no key needed
+python3 -m unittest discover -s tests  # 44 tests, no key needed
 ```
 
 Any model / MCP client can sit on top; the memory contract stays.

@@ -20,15 +20,39 @@ video `demo.mp4` in repo (3:12, subtitles `demo.srt`).
 
 ## Run (local, no key, no paid model)
 
+Requires Python 3.10+. The core (demo, benchmark, pipeline, tests)
+is standard library only; the artifact builders additionally need
+matplotlib + Pillow (`build_presentation.py`, `build_demo_video.py`)
+and ffmpeg (video/subtitles).
+
 ```bash
+git clone https://github.com/114514xzx/upsolve-memory
+cd upsolve-memory
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 42 tests
+python3 -m unittest discover -s tests -v   # 44 tests
+python3 check_submission.py            # offline readiness check
 ```
 
-## Results so far (2026-12-22)
+Reproducing the Cloud / real-model legs needs your own accounts and
+keys (none are in this repo): Meko Cloud via `MEKO_DATAPACK_ID`
+(and optionally `MEKO_HELPER`, path to an MCP client helper;
+`python3 -m upsolve_memory.pipeline --cloud-recall <family>...
+--conversation-id <existing id> --max-searches 8` is the read-only
+recall check), Nebius Token Factory via `NEBIUS_CHAT_HELPER`
+(`run_private_eval*_nebius.py`, `run_hard_eval*.py`), OpenRouter via
+`OPENROUTER_CHAT_HELPER` (`run_model_eval_openrouter.py`,
+`run_hard_eval_openrouter.py`) or `MODEL_API_BASE` / `MODEL_API_KEY`
+/ `MODEL_NAME` (`model_eval.py`). The `*_HELPER` variables point at
+a small chat-helper script in our build environment; the defaults
+are that environment's paths, so set them to your own client. The
+recorded `*_results.json` files are the evidence for the numbers
+below; re-running spends provider quota and, per the
+pre-registrations, results are not re-rolled to chase a number.
+
+## Results so far (2026-12-24)
 
 20 mistake families / 40 seed problems (interval endpoints, binary-search
 boundary, prefix-sum off-by-one, DP base case, knapsack item reuse,
@@ -61,8 +85,11 @@ run ONE shared datapack with all 20 lessons plus 60 distractor notes.
 Symptom-phrased queries (what a Solver asks after a failed test) rank
 the right lesson **top-1 in 20/20** despite the noise. Raw
 title+statement queries are the honest weak spot of local keyword
-ranking (top-1 45%, top-3 65%) — which is exactly why production
-recall runs on Meko's server-side hybrid search, verified live below.
+ranking (top-1 45%, top-3 65%) — which is why the production design
+recalls through Meko's server-side hybrid search instead. Cloud
+recall itself was only spot-checked per seed round (15 lessons
+recall-verified across rounds 3+4+8, latest 8/8; see
+`cloud_evidence.json`), not benchmarked as a ranking system.
 
 ### Limitations, stated plainly
 
@@ -132,7 +159,7 @@ recall runs on Meko's server-side hybrid search, verified live below.
   5 correct, **1 wrong, and abstain 14/20**, converting most
   would-be distractions into unaided solving (at the cost of also
   abstaining on some correct recalls); 5/5 irrelevant queries
-  abstain. 42 tests green.
+  abstain. 44 tests green.
 - Private-convention cross-session runs (2026-12-23/24, pre-registered
   in `PRIVATE_EVAL.md`, `private_eval_results.json` +
   `private_eval_v2_results.json`): textbook pitfalls are in model
@@ -161,6 +188,28 @@ recall runs on Meko's server-side hybrid search, verified live below.
   lesson *quality* is the bottleneck, which is why the pipeline
   verifies promoted lessons (self-learning loop) instead of trusting
   a single extraction.
+- Extraction-fix attempt v3 (2026-12-24, pre-registered in
+  `PRIVATE_EVAL.md` before the run, `private_eval_v3_results.json`):
+  we tried to relieve the extraction bottleneck with (1) all train
+  verdicts instead of the first failing test, (2) an explicit
+  default-vs-club contrast in the lesson, and (3) a pre-promote
+  verification loop (Solver redoes the train problem with the lesson;
+  Reviewer revises on failure, at most 2 revisions). It did **not**
+  work: transfer **1/12** with v3 extracted lessons, worse than v2
+  extracted 3/12 (templated reference 10/12, memory-off 1/12);
+  train verification passed only 5/12 despite 15 revisions total,
+  and the gate recalled the right family 7/12 (78 calls, est.
+  $0.0028). Mechanism, from the recorded lesson texts: the contrast
+  prompt seems to anchor the Reviewer on the default convention
+  (several final lessons restate the default rule, e.g. leap-year
+  and prime); temperature-0 revisions mostly repeat the same wrong
+  hypothesis instead of exploring; and passing train verification
+  does not mean the lesson is right — 4 of the 5 verification passes
+  still failed transfer (gate abstention/wrong recall or a lesson
+  too imprecise to generalize). Negative result, reported as-is:
+  single-model self-extraction + self-verification did not relieve
+  the bottleneck; templated/editorial lessons remain the measured
+  path, and lesson quality is still the open problem.
 - Real CF case studies (`CF_CASE_STUDY.md`,
   `upsolve_memory/cf_case_study.py`): three mapped problems worked
   end to end — 166A Rank List (sort tie-break), 279B Books (window
@@ -172,11 +221,17 @@ recall runs on Meko's server-side hybrid search, verified live below.
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
   and `selflearning_*` are the server-side counterparts.
 
-## Meko Cloud status (verified 2026-12-21/22)
+## Meko Cloud status (spot-checked live 2026-12-21/22)
 
-Verified live against the free datapack: `conversation_create`,
+Exercised live against the free datapack: `conversation_create`,
 `conversation_add_message` with reasoning traces, `memory_add`,
-`memory_promote`, `artifact_put/get`, `track_token_usage`, and recall.
+`memory_promote`, `artifact_put/get`, `knowledgebase_search` recall,
+and one `track_token_usage` call in the smoke run recording a local
+chars/4 estimate (input_tokens=115) — that records usage; it is not
+provider billing and did not re-measure the benchmark token saving,
+which remains a local estimate. Redacted evidence (dates, call
+counts, recall hits; no datapack/conversation/memory ids) is in
+`cloud_evidence.json`; the raw reports stay gitignored locally.
 
 Key finding: `memory_promote` moves a lesson out of the private mem0
 store into the datapack knowledge base, so promoted lessons are recalled
@@ -186,6 +241,9 @@ Cloud (seed round 3 completed 2026-12-22: 8 newest lessons
 added+promoted, recall verified 8/8 via `knowledgebase_search`), and
 the 20-checklist `KB_CHECKLISTS.md` is uploaded and indexed;
 `memory_get_all(promoted=true)` is the deterministic fallback.
+Recall was verified per seed round for the lessons added in that
+round — 3/3 + 4/4 + 8/8 = 15 lessons individually recall-checked,
+latest round 8/8 — not all 20 in one sweep.
 
 `cloud_seed.py` did those seeds (presigned-S3 KB upload + status
 polling, lesson add/promote, recall verification within a hard cap of
@@ -236,6 +294,18 @@ not renew.
 - `upsolve_memory/hard_problems.py` — 16 composite hard transfer
   problems (pitfall embedded in a multi-step task) + `HARD_EVAL.md`
   pre-registered real-model protocol
+- `upsolve_memory/private_problems.py` — 24 private-convention
+  families + `PRIVATE_EVAL.md` pre-registered protocol (templated,
+  model-extracted v2, and the negative extraction-fix v3)
+- `upsolve_memory/cf_case_study.py` + `CF_CASE_STUDY.md` /
+  `CF_MAPPING.md` — real Codeforces WA case studies and the
+  20-family CF problem mapping
+- `run_*_eval_*.py` + `*_results.json` — real-model eval runners
+  (Nebius/OpenRouter) and their recorded results, incl.
+  `private_eval_v3_results.json`, `hard_eval_gate_results.json`,
+  `gate_robustness_results.json`, `model_eval_results.json`
+- `cloud_evidence.json` — redacted Meko Cloud evidence (call counts,
+  per-round recall verification; raw reports gitignored)
 - `check_narration.py` — narration timing validator (<5:00)
 - `check_submission.py` — offline readiness check (numbers vs fresh
   benchmark, no secrets/stale claims, artifacts present)
@@ -247,4 +317,4 @@ not renew.
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
 - `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
-- `tests/` — 42 unit tests
+- `tests/` — 44 unit tests

@@ -1,0 +1,79 @@
+{
+  "note": "Redacted evidence extracted 2026-12-24 from the local, gitignored cloud_smoke_report.json / cloud_seed_report.json. No datapack, conversation or memory ids, no keys. Per-round recall counts for rounds 1-2 are from SUBMISSION.md (the round reports were overwritten by later rounds); round 3 and the smoke run are from the report files themselves.",
+  "cloud_smoke": {
+    "started_at": "2026-12-21T04:05:20+0000",
+    "call_counts": {
+      "conversation_create": 1,
+      "datapack_list": 1,
+      "conversation_add_message": 1,
+      "memory_add": 5,
+      "context_search": 2,
+      "artifact_put": 1,
+      "artifact_get": 1,
+      "track_token_usage": 1
+    },
+    "total_calls": 13,
+    "total_calls_including_followup": 19,
+    "artifact_round_trip": true,
+    "initial_recall_hits": 0,
+    "initial_recall_checked": 2,
+    "followup": {
+      "promoted_inserted": 5,
+      "extra_calls": {
+        "memory_get_all": 2,
+        "memory_promote": 1,
+        "context_search": 1,
+        "memory_search": 2
+      },
+      "recall_after_promote": "context_search and memory_search returned empty minutes after add+promote; memories confirmed stored via memory_get_all (indexing lag)"
+    },
+    "track_token_usage": "called once in the smoke run with a local chars/4 estimate (input_tokens=115); it records usage, it is not provider billing and did not re-measure the benchmark token saving"
+  },
+  "seed_rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-21",
+      "lessons_added_promoted": 8,
+      "kb_checklists": 8,
+      "recall_verified": "3/3",
+      "source": "SUBMISSION.md"
+    },
+    {
+      "round": 2,
+      "date": "2026-12-21",
+      "lessons_added_promoted": 4,
+      "kb_checklists": 12,
+      "recall_verified": "4/4",
+      "source": "SUBMISSION.md"
+    },
+    {
+      "round": 3,
+      "date": "2026-12-22",
+      "lessons_added_promoted": 8,
+      "kb_checklists": 20,
+      "recall_verified": "8/8",
+      "recall_families_checked": [
+        "anagram_frequency_counts",
+        "dsu_root_finding",
+        "floor_division_negative",
+        "grid_boundary_neighbors",
+        "heap_kth_index",
+        "monotonic_stack_next_greater",
+        "sort_tiebreak_order",
+        "xor_prefix_range"
+      ],
+      "search_calls": 8,
+      "call_counts": {
+        "conversation_create": 1,
+        "knowledgebase_upload_document": 1,
+        "memory_add": 8,
+        "memory_promote": 1,
+        "knowledgebase_search": 8
+      },
+      "writes_completed": true,
+      "source": "cloud_seed_report.json (redacted)"
+    }
+  ],
+  "recall_verification_total": "15 lessons recall-verified across seed rounds (3+4+8); latest round 8/8. Not all 20 lessons were individually recall-checked.",
+  "lessons_in_cloud": 20
+}
