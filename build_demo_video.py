@@ -412,9 +412,12 @@ def scene_private(d, t):  # 149.4 - 173.4
         text(d, (1530, y + 42), f"{n}/12", 64, color, True, anchor="lm")
     text(d, (960, 850), "right lesson recalled 12/12 amid 20 distractor lessons",
          44, CYAN, True, anchor="mm", alpha=ease(seg(t, t0 + 18, t0 + 19.2)))
-    text(d, (960, 960),
+    text(d, (960, 940),
+         "expanded to 24 conventions: 3/24 off -> 19/24 on+gate (repo)",
+         38, CYAN, True, anchor="mm", alpha=ease(seg(t, t0 + 20, t0 + 21.2)))
+    text(d, (960, 1000),
          "pre-registered protocol · single run · caveats in README",
-         34, MUT, anchor="mm", alpha=ease(seg(t, t0 + 20, t0 + 21.2)))
+         32, MUT, anchor="mm", alpha=ease(seg(t, t0 + 20.6, t0 + 21.8)))
 
 SCENES = [(19.6, scene_hook), (45.9, scene_failure), (76.7, scene_transfer),
           (117.4, scene_metrics), (149.4, scene_arch),

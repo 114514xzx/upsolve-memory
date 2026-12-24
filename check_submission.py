@@ -32,6 +32,7 @@ REQUIRED = [
     "HARD_EVAL.md", "hard_eval_results.json", "hard_eval_nebius_results.json", "hard_eval_gate_results.json",
     "model_eval_results.json", "gate_robustness_results.json",
     "PRIVATE_EVAL.md", "private_eval_results.json",
+    "private_eval_v2_results.json", "CF_CASE_STUDY.md",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
                "SUBMISSION_FORM.md"]
@@ -41,7 +42,7 @@ SECRET_PATTERNS = [
     r"BEGIN (RSA |EC )?PRIVATE KEY",
 ]
 STALE_CLAIMS = ["12 of 20", "newest 8 seed", "seed next", "pending upload",
-                "8 families", "12 families", "16 families", "23 tests", "34 tests", "37 tests"]
+                "8 families", "12 families", "16 families", "23 tests", "34 tests", "37 tests", "39 tests"]
 
 
 def main() -> int:
@@ -90,8 +91,12 @@ def main() -> int:
         needles += [f"{lfm_hard['off_pass']}/{lfm_hard['n']}",
                     f"{lfm_hard['on_pass']}/{lfm_hard['n']}"]
         priv = json.loads((ROOT / "private_eval_results.json").read_text())
-        needles += [f"{priv['off_pass']}/{priv['n']}",
-                    f"{priv['on_pass']}/{priv['n']}"]
+        priv2 = json.loads((ROOT / "private_eval_v2_results.json").read_text())
+        needles += [f"{priv['off_pass'] + priv2['off_pass']}/24",
+                    f"{priv['on_pass'] + priv2['on_templated_pass']}/24",
+                    f"{priv2['off_pass']}/{priv2['n']}",
+                    f"{priv2['on_templated_pass']}/{priv2['n']}",
+                    f"{priv2['on_extracted_pass']}/{priv2['n']}"]
         for doc in ["README.md", "PRESENTATION.md", "SUBMISSION_FORM.md"]:
             text = (ROOT / doc).read_text(encoding="utf-8")
             for needle in needles:

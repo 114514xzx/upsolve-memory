@@ -25,7 +25,7 @@ python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.robustness   # recall under noise (below)
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 39 tests
+python3 -m unittest discover -s tests -v   # 42 tests
 ```
 
 ## Results so far (2026-12-22)
@@ -74,7 +74,7 @@ recall runs on Meko's server-side hybrid search, verified live below.
 - Problems are self-written seed problems modelled on classic
   Codeforces-style pitfalls, not scraped CF statements; 20 families
   is prototype scale. All 20 families are mapped to real CF problems
-  where the same pitfall decides AC/WA (`CF_MAPPING.md`; first 11 ids
+  where the same pitfall decides AC/WA (`CF_MAPPING.md`, three worked end to end in `CF_CASE_STUDY.md`; first 11 ids
   verified against the official CF API 2026-12-22, remaining 9 added
   2026-12-23 via problemset mirrors/editorials; the float-tolerance
   row is a closest-match with an explicit caveat).
@@ -132,26 +132,41 @@ recall runs on Meko's server-side hybrid search, verified live below.
   5 correct, **1 wrong, and abstain 14/20**, converting most
   would-be distractions into unaided solving (at the cost of also
   abstaining on some correct recalls); 5/5 irrelevant queries
-  abstain. 39 tests green.
-- Private-convention cross-session run (2026-12-23, pre-registered in
-  `PRIVATE_EVAL.md`, `private_eval_results.json`): textbook pitfalls
-  are in model weights, so we tested knowledge that is not — 12
-  arbitrary "club house conventions" (end-exclusive bookings,
-  name-desc tiebreak, 1-based seat wrap, ordered pairs, diagonal
-  adjacency, round-half-down, upper median, equal-counts-warmer,
-  upper-bound insertion, vowel-insensitive word equivalence,
-  Sunday-first weekdays, reusable items). Session A: Qwen3-30B
-  attempted training problems (convention unstated, no example):
-  **2/12**. Reviewer promoted templated convention lessons (pre-written,
-  not model-extracted — disclosed) into one shared store with the 20
-  textbook lessons as distractors. Session B (stateless, different
-  surface, convention again unstated): transfer **2/12 memory off →
-  9/12 memory on+gate** (gate recalled the right lesson 12/12; 3
-  failures were application failures despite recall; est. cost
-  $0.0012, 36 calls). Honest scope: conventions are fictional and
-  single-run; this measures recall+application of private knowledge,
-  which is where shared memory earns its keep, and does not replace
-  the negative textbook-pitfall result above.
+  abstain. 42 tests green.
+- Private-convention cross-session runs (2026-12-23/24, pre-registered
+  in `PRIVATE_EVAL.md`, `private_eval_results.json` +
+  `private_eval_v2_results.json`): textbook pitfalls are in model
+  weights, so we tested knowledge that is not — 24 arbitrary "club
+  house conventions" (end-exclusive bookings, name-desc tiebreak,
+  1-based seat wrap, ordered pairs, diagonal adjacency, round-half-down,
+  upper median, ceiling division, dense ranking, queue-serves-newest,
+  vowels-include-y, leap=divisible-by-4, Chebyshev distance, multiset
+  intersection, self-loop degree 1, 1-is-prime, and more). Two runs of
+  12, Qwen3-30B, session A train (convention unstated, no example)
+  2/12 then 0/12; stateless session B transfer **2/12 → 9/12** then
+  **1/12 → 10/12** memory-off → memory-on+gate; **combined 3/24
+  memory off → 19/24 memory on+gate**, right lesson recalled 23/24
+  (one gate abstention). Lessons templated (editorial-style),
+  conventions fictional, single run each — disclosed.
+- Model-extracted lessons (2026-12-24, same pre-registration): to
+  answer the "templated lesson" caveat, the Reviewer model wrote each
+  of the 12 new lessons itself from the training statement, the
+  Solver's actual code and the first failing test — no hand-editing,
+  texts recorded verbatim. Transfer with extracted lessons:
+  **3/12** (vs 10/12 templated, 1/12 off; gate recalled the extracted
+  lesson 8/12). Manual audit: only ~4/12 extracted lessons state the
+  convention correctly — one failing test underdetermines an arbitrary
+  rule, and the model often restates the default convention. Honest
+  conclusion: recall+application works when the lesson is right;
+  lesson *quality* is the bottleneck, which is why the pipeline
+  verifies promoted lessons (self-learning loop) instead of trusting
+  a single extraction.
+- Real CF case studies (`CF_CASE_STUDY.md`,
+  `upsolve_memory/cf_case_study.py`): three mapped problems worked
+  end to end — 166A Rank List (sort tie-break), 279B Books (window
+  shrink, not reset), 189A Cut Ribbon (unreachable DP states stay
+  -inf) — each with a runnable naive WA, concrete counterexample,
+  promoted lesson and guarded fix, covered by tests.
 - Token counts are a local chars/4 estimate, not provider billing.
 - Structured stats live locally because Meko exposes no raw
   SQL/Postgres MCP tool (checked via list-tools); `project_stats`
@@ -232,4 +247,4 @@ not renew.
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
 - `SUBMISSION_FORM.md` — ready-to-paste HackerEarth form draft
-- `tests/` — 39 unit tests
+- `tests/` — 42 unit tests

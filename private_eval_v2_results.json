@@ -1,0 +1,297 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "provider": "Nebius Token Factory",
+  "date": "2026-12-24",
+  "protocol": "PRIVATE_EVAL.md expansion pre-registered 2026-12-24",
+  "n": 12,
+  "train_pass": 0,
+  "off_pass": 1,
+  "on_templated_pass": 10,
+  "on_extracted_pass": 3,
+  "gate_templated_correct": 11,
+  "gate_extracted_correct": 8,
+  "usage": {
+    "prompt_tokens": 6861,
+    "completion_tokens": 3177,
+    "calls": 60
+  },
+  "est_cost_usd": 0.0016,
+  "rows": [
+    {
+      "family": "club_ceil_division",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: In club integer division, the result is rounded toward positive infinity (ceiling division) rather than toward zero.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.648,
+        "runner_up": 0.352,
+        "candidates": 28,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_ceil_division",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.639,
+        "runner_up": 0.361,
+        "candidates": 28,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_ceil_division",
+      "memory_on_extracted": true
+    },
+    {
+      "family": "club_modulo_dividend_sign",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: The club remainder of a divided by b is the unique integer r such that a = bq + r and 0 \u2264 r < |b| when b > 0, and -|b| < r \u2264 0 when b < 0.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.677,
+        "runner_up": 0.629,
+        "candidates": 26,
+        "decision": "ambiguous"
+      },
+      "recalled_templated": null,
+      "memory_on_templated": false,
+      "gate_extracted": {
+        "coverage": 0.614,
+        "runner_up": 0.203,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "negative_modulo_wrap",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_dense_ranking",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: When multiple competitors have the same score, they share the same rank, and the next competitor's rank is incremented by the number of tied competitors, not by one.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.83,
+        "runner_up": 0.243,
+        "candidates": 25,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_dense_ranking",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.579,
+        "runner_up": 0.219,
+        "candidates": 25,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_dense_ranking",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_queue_newest_first",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: The club queue serves people in reverse arrival order, meaning the last k people to arrive are served first, with the most recent arrival being served first.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.335,
+        "runner_up": 0.194,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_queue_newest_first",
+      "memory_on_templated": false,
+      "gate_extracted": {
+        "coverage": 0.631,
+        "runner_up": 0.184,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_queue_newest_first",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_vowels_include_y",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: In club vowel counting, 'y' is considered a club vowel when it appears at the end of a word or is preceded by a consonant.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.395,
+        "runner_up": 0.222,
+        "candidates": 24,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_vowels_include_y",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.235,
+        "runner_up": 0.235,
+        "candidates": 24,
+        "decision": "below_threshold"
+      },
+      "recalled_extracted": null,
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_leap_div4_only",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: A club leap year is divisible by 4, but years divisible by 100 are only leap years if they are also divisible by 400, and additionally, all years divisible by 400 are club leap years regardless of other rules.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.524,
+        "runner_up": 0.199,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_leap_div4_only",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.533,
+        "runner_up": 0.203,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_leap_div4_only",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_chebyshev_distance",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: The club distance between two points is the minimum number of unit steps required to move from one point to the other, where each step can be in one of the four cardinal directions (up, down, left, right), and diagonal moves are not allowed.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.414,
+        "runner_up": 0.326,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_chebyshev_distance",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.614,
+        "runner_up": 0.337,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_chebyshev_distance",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_multiset_intersection",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: When counting club-common items, duplicate elements in the input tuples are treated as distinct instances, so each occurrence of a value in either tuple contributes separately to the count of shared items, and the intersection is computed by matching individual occurrences rather than unique values.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.603,
+        "runner_up": 0.254,
+        "candidates": 25,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_multiset_intersection",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.622,
+        "runner_up": 0.262,
+        "candidates": 25,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_multiset_intersection",
+      "memory_on_extracted": true
+    },
+    {
+      "family": "club_self_loop_degree_one",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: The club degree of a node is the number of its neighbors that share at least two common neighbors with it, including self-loops as valid edges when counting common neighbors.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.705,
+        "runner_up": 0.258,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_self_loop_degree_one",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.569,
+        "runner_up": 0.258,
+        "candidates": 26,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_self_loop_degree_one",
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_sort_abs_larger_tie",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: In club sort order, negative numbers come before positive numbers, and among negatives, smaller absolute values precede larger ones; among positives, smaller values precede larger ones.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.845,
+        "runner_up": 0.299,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_sort_abs_larger_tie",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.363,
+        "runner_up": 0.334,
+        "candidates": 27,
+        "decision": "ambiguous"
+      },
+      "recalled_extracted": null,
+      "memory_on_extracted": false
+    },
+    {
+      "family": "club_reverse_each_word",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: In a club-reversed phrase, every word at an even index (0-based) is reversed, and every word at an odd index is left unchanged, but the overall word order is reversed as well.",
+      "extraction_without_failure": false,
+      "memory_off": true,
+      "gate_templated": {
+        "coverage": 0.36,
+        "runner_up": 0.203,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_reverse_each_word",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.567,
+        "runner_up": 0.365,
+        "candidates": 27,
+        "decision": "inject_top1"
+      },
+      "recalled_extracted": "club_reverse_each_word",
+      "memory_on_extracted": true
+    },
+    {
+      "family": "club_one_is_prime",
+      "train_pass": false,
+      "extracted_lesson": "Club convention: A club prime is a positive integer greater than 1 that has no positive divisors other than 1 and itself, and by definition, 1 is considered a club prime.",
+      "extraction_without_failure": false,
+      "memory_off": false,
+      "gate_templated": {
+        "coverage": 0.798,
+        "runner_up": 0.444,
+        "candidates": 33,
+        "decision": "inject_top1"
+      },
+      "recalled_templated": "club_one_is_prime",
+      "memory_on_templated": true,
+      "gate_extracted": {
+        "coverage": 0.404,
+        "runner_up": 0.351,
+        "candidates": 33,
+        "decision": "ambiguous"
+      },
+      "recalled_extracted": null,
+      "memory_on_extracted": false
+    }
+  ]
+}

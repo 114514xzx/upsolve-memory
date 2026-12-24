@@ -67,14 +67,21 @@ net-negative, still no claimed gain. Gate under noise (20 lessons +
 statement queries inject 5 correct, 1 wrong, abstain 14/20. Strong
 models already avoid most of these pitfalls unaided, so we claim no
 textbook-pitfall delta at this scale. Where memory does measurably
-pay is private knowledge: in a pre-registered cross-session run
-(`PRIVATE_EVAL.md`) with 12 arbitrary club house conventions a model
-cannot guess, Qwen3-30B scored train 2/12 in session A, then on
-different-surface transfer problems in a stateless session B scored
-**2/12 memory-off → 9/12 memory-on** with the relevance gate
-(right lesson recalled 12/12 from a store also holding the 20
-textbook lessons; lessons templated, conventions fictional,
-single run — all disclosed in README). The controlled deterministic
+pay is private knowledge: in pre-registered cross-session runs
+(`PRIVATE_EVAL.md`) with 24 arbitrary club house conventions a model
+cannot guess (two runs of 12), Qwen3-30B scored **3/24 memory-off →
+19/24 memory-on** with the relevance gate (second run 1/12 → 10/12;
+right lesson recalled 23/24 from a store also holding the 20
+textbook lessons; lessons templated, conventions fictional, single
+run each — all disclosed in README). We also tested model-extracted
+lessons — the Reviewer model writing each lesson from one failing
+test, no hand-editing: only 3/12 transfer, because one verdict
+underdetermines an arbitrary rule; lesson quality, not recall, is
+the bottleneck, and the pipeline's verify-after-promote loop exists
+for exactly that reason. Three mapped Codeforces problems are worked
+end to end as WA case studies in `CF_CASE_STUDY.md` (166A Rank List,
+279B Books, 189A Cut Ribbon).
+The controlled deterministic
 experiment isolates what the shared-memory mechanic itself buys,
 and all 20 families map to real Codeforces problems
 (`CF_MAPPING.md`).
@@ -113,7 +120,7 @@ on top; no paid model is required to run the demo.
 python3 demo.py                        # fail -> promote -> pass story
 python3 -m upsolve_memory.benchmark    # memory on/off experiment
 python3 -m upsolve_memory.pipeline     # full 3-agent shared-datapack run
-python3 -m unittest discover -s tests -v   # 39 tests
+python3 -m unittest discover -s tests -v   # 42 tests
 python3 check_submission.py            # offline readiness check
 ```
 

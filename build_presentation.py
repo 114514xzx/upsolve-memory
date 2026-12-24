@@ -101,7 +101,8 @@ SLIDES = [
    "@@BARS",
    "##Training 0% (0/20) · Transfer off 0% · Transfer on 100%",
    "##Recall precision 100% · Slice ~145 vs full ~1,718 tokens (91.6% saved, 11.9x)",
-   "Textbook: 17/20 vs 17/20; LFM hard 4/8→5/8 (n=8); Qwen 15/16 — no gain claimed. Private: 2/12→9/12 on+gate."]),
+   "Textbook: 17/20 vs 17/20; LFM hard 4/8→5/8 (n=8); Qwen 15/16 — no gain claimed.",
+   "Private (24): 3/24→19/24 on+gate. Extracted lessons 3/12. CF cases 166A/279B/189A."]),
  ("Shared-datapack pipeline", [
    "One datapack, all 20 families, three agents:",
    "Transfer: 0/20 memory-off vs 20/20 memory-on",
@@ -115,11 +116,11 @@ SLIDES = [
  ("Why it wins the rubric", [
    "##Meko use (30%) — every context part: conversations, private→shared memory, KB, artifacts, traces, token tracking",
    "##Impact (25%) — upsolving is a daily routine; shared memory means never solving it twice",
-   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 39 tests",
+   "##Technical (20%) — controlled on/off experiment, deterministic core (no paid model), 42 tests",
    "##Innovation (15%) — failure-as-curriculum across agents + promote→KB finding",
    "##Presentation (10%) — one story: fail → promote → pass"]),
  ("Try it", [
-   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 39 tests, no key needed`",
+   "`python3 demo.py                        # fail -> promote -> pass\npython3 -m upsolve_memory.benchmark    # 20-family experiment\npython3 -m upsolve_memory.pipeline     # 3-agent shared datapack\npython3 build_demo_page.py             # static demo page\npython3 -m unittest discover -s tests  # 42 tests, no key needed`",
    "Any model / MCP client can sit on top; the memory contract stays.",
    "##Upsolve Memory — remember everything, repeat nothing."]),
 ]

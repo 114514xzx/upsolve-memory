@@ -114,11 +114,13 @@ deterministic core isolates the memory mechanic. Gate under noise
 (20 lessons + 60 distractors, gate_robustness_results.json): symptom
 queries inject 20/20 correct, 0 wrong; raw statement queries (ungated
 top-1 wrong 11/20) inject 5 correct, 1 wrong, abstain 14/20.
-Private-knowledge check (pre-registered, PRIVATE_EVAL.md): 12 club
-house conventions a model cannot guess — session A train 2/12,
-stateless session B transfer **2/12 memory-off → 9/12 memory-on+gate**
-(right lesson 12/12; templated lessons, fictional conventions,
-single run, disclosed).
+Private-knowledge check (pre-registered, PRIVATE_EVAL.md): 24 club
+house conventions a model cannot guess, two runs of 12 — transfer
+**3/24 memory-off → 19/24 memory-on+gate** (second run 1/12 → 10/12;
+right lesson 23/24). Model-extracted lessons (Reviewer writes the
+lesson from one failing test): only 3/12 — lesson quality is the
+bottleneck, disclosed. Real CF WA case studies: CF_CASE_STUDY.md
+(166A / 279B / 189A).
 
 Local chars/4 token estimate; Cloud leg re-measures with
 `track_token_usage`.
@@ -163,7 +165,7 @@ the datapack knowledge base** — so promoted lessons are recalled with
 - **Impact (25%)** — upsolving is a daily routine for competitive
   programmers; shared memory means never solving it twice.
 - **Technical (20%)** — controlled on/off experiment, deterministic
-  core (no paid model), same interface local and Cloud, 39 tests.
+  core (no paid model), same interface local and Cloud, 42 tests.
 - **Innovation (15%)** — failure-as-curriculum across agents, plus
   the promote→KB recall finding.
 - **Presentation (10%)** — one story: fail → promote → pass.
@@ -177,7 +179,7 @@ python3 demo.py                        # fail -> promote -> pass
 python3 -m upsolve_memory.benchmark    # 20-family experiment
 python3 -m upsolve_memory.pipeline     # 3-agent shared datapack
 python3 build_demo_page.py             # static demo page
-python3 -m unittest discover -s tests  # 39 tests, no key needed
+python3 -m unittest discover -s tests  # 42 tests, no key needed
 ```
 
 Any model / MCP client can sit on top; the memory contract stays.
