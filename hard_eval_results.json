@@ -29,11 +29,43 @@
       "memory_off": true,
       "memory_on": true,
       "recalled": 1
+    },
+    {
+      "family": "knapsack_item_reuse",
+      "problem": "hard-limited-picks",
+      "memory_off": false,
+      "memory_on": false,
+      "recalled": 1
+    },
+    {
+      "family": "sliding_window_shrink",
+      "problem": "hard-flip-zeros",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "binary_search_boundary",
+      "problem": "hard-ship-capacity",
+      "memory_off": false,
+      "memory_on": true,
+      "recalled": 1
+    },
+    {
+      "family": "inclusive_endpoints",
+      "problem": "hard-covered-points",
+      "memory_off": true,
+      "memory_on": true,
+      "recalled": 1
     }
   ],
-  "date": "2026-12-23",
-  "n": 4,
-  "off_pass": 2,
-  "on_pass": 2,
-  "complete": false
+  "date": "2026-12-24",
+  "n": 8,
+  "off_pass": 4,
+  "on_pass": 5,
+  "complete": true,
+  "dates": [
+    "2026-12-23",
+    "2026-12-24"
+  ]
 }

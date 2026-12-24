@@ -49,11 +49,19 @@ def checkpoint(rows: list[dict]) -> dict:
     for r in rows:
         by_family[r["family"]] = r
     doc["rows"] = [by_family[f] for f in HARD_FAMILIES if f in by_family]
-    doc["date"] = datetime.date.today().isoformat()
+    today = datetime.date.today().isoformat()
+    dates = doc.get("dates") or ([doc["date"]] if doc.get("date") else [])
+    if today not in dates:
+        dates.append(today)
+    doc["dates"] = dates
+    doc["date"] = today
     doc["n"] = len(doc["rows"])
     doc["off_pass"] = sum(r["memory_off"] for r in doc["rows"])
     doc["on_pass"] = sum(r["memory_on"] for r in doc["rows"])
-    doc["complete"] = doc["n"] == len(HARD_FAMILIES)
+    # Pre-registered OpenRouter protocol covers the first 8 families;
+    # HARD_FAMILIES later grew to 16 for the Nebius runs.
+    protocol = list(HARD_FAMILIES)[:8]
+    doc["complete"] = all(f in by_family for f in protocol)
     with open(RESULTS, "w") as f:
         json.dump(doc, f, indent=2)
     return doc

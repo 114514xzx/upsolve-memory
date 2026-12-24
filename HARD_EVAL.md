@@ -27,6 +27,15 @@ Protocol (fixed before any hard run):
 Results land in `hard_eval_results.json` via
 `run_hard_eval_openrouter.py`.
 
+Completion (2026-12-24): remaining 4 families
+(knapsack_item_reuse, sliding_window_shrink,
+binary_search_boundary, inclusive_endpoints) ran after the quota
+reset, 8 requests, no re-runs. Final LFM3-1.7B: memory off 4/8,
+memory on 5/8; only flip binary_search_boundary fail->pass;
+knapsack failed both ways. (Two upstream 429 rate-limit responses
+were retried by the harness before a result was returned; no
+completed family was re-run.)
+
 ## Nebius large-model run (pre-registered 2026-12-23, before run)
 - Expanded to 16 hard problems (8 new families).
 - Model Qwen/Qwen3-30B-A3B-Instruct-2507 via Nebius Token Factory

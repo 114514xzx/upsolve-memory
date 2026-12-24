@@ -91,14 +91,18 @@ recall runs on Meko's server-side hybrid search, verified live below.
   failed both ways). Impact therefore rests on the CF-mapped pitfall
   line above, not on a real-model delta; headline numbers do not
   depend on either run.
-- Hard composite transfer set (2026-12-23, `HARD_EVAL.md`
+- Hard composite transfer set (2026-12-23/24, `HARD_EVAL.md`
   pre-registered protocol, `hard_eval_results.json`): 8 problems
-  embedding one family's pitfall in a multi-step disguised task.
-  First 4 families run within the day's remaining free quota:
-  LFM3-1.7B **2/4 memory off vs 2/4 memory on** (BFS-grid and
-  Dijkstra-coupon failed both ways despite the recalled lesson;
-  DP-stairs and DSU-teams passed both ways). Remaining 4 families
-  run after the next quota reset; no delta claimed until then.
+  embedding one family's pitfall in a multi-step disguised task,
+  run in the fixed family order across two days of free quota
+  (first 4 families 2026-12-23, remaining 4 on 2026-12-24 after
+  the quota reset; no re-runs). LFM3-1.7B complete result:
+  **4/8 memory off vs 5/8 memory on**. The only flip was positive
+  (`binary_search_boundary` fail→pass with the recalled lesson);
+  BFS-grid, Dijkstra-coupon and knapsack-limited-picks failed
+  both ways despite the lesson, and the other four passed both
+  ways. One flip in n=8, single run: suggestive at most, not a
+  claimed memory gain.
 - Large-model hard run (2026-12-23, Nebius Token Factory,
   `hard_eval_nebius_results.json`): set expanded to **16 hard
   problems**, Qwen3-30B-A3B-Instruct memory **off 15/16 vs on
@@ -107,7 +111,8 @@ recall runs on Meko's server-side hybrid search, verified live below.
   memory gain; the one flip was negative (sort tiebreak). Honest
   conclusion across 1.7B/30B/frontier: pitfall lessons help agents
   that do not already know them, which our deterministic benchmark
-  models; real-model delta remains unmeasured at this scale.
+  models; the one positive flip at 1.7B hard scale is not by itself
+  a measured real-model gain.
 - Relevance-gate follow-up (2026-12-23, pre-registered in
   `HARD_EVAL.md`, `hard_eval_gate_results.json`): ungated injection
   flipped one problem pass->fail, so recall now passes a relevance
