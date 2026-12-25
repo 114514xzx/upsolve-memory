@@ -4,12 +4,14 @@
 > film is `demo.mp4` (3:12, built by `build_demo_video.py`, subtitles
 > `demo.srt` — the .srt is authoritative for what the film actually
 > says). This outline predates the private-convention runs, the
-> relevance gate and extraction v2/v3, and the film itself predates
-> v2/v3 (it reports the first private run, 9/12) and says all 20
-> lessons were recall-verified, where the precise claim is 15
-> recall-verified across seed rounds (3+4+8, latest 8/8). Current
-> numbers live in README/PRESENTATION.md; re-cutting the film to
-> match is an open pre-submission decision (see SUBMISSION.md).
+> relevance gate and extraction v2/v3. The film was re-cut
+> 2026-12-25 (same narration audio): on-screen text now shows the
+> precise claim (15 recall-verified across seed rounds 3+4+8,
+> latest 8/8), the expanded 3/24 → 19/24 result, and the
+> extraction negative (3/12, fix attempt 1/12); one spoken line
+> still says all 20 lessons recall-verified, looser than the
+> on-screen/README claim. Current numbers live in
+> README/PRESENTATION.md (see SUBMISSION.md).
 
 Target: judges scoring Meko use 30% / Impact 25% / Technical 20% /
 Innovation 15% / Presentation 10%. One story, real numbers on screen.

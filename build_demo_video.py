@@ -319,7 +319,8 @@ def scene_arch(d, t):  # 117.4 - 149.4
             for j, ln in enumerate(name.split("\n")):
                 text(d, (x, y - 28 + j * 52), ln, 36, INK, True,
                      anchor="mm", alpha=p)
-        text(d, (960, 1020), "20 lessons promoted on Meko Cloud free tier (15 recall-verified, rounds 3+4+8)"  # precise claim; shipped demo.mp4 predates this wording, see SUBMISSION.md,
+        # precise claim, re-cut into demo.mp4 2026-12-25
+        text(d, (960, 1020), "20 lessons promoted on Meko Cloud free tier (15 recall-verified, rounds 3+4+8)",
              36, MUT, anchor="mm", alpha=ease(seg(t, 129, 130.4)))
         return
     # self-learning replay
@@ -410,14 +411,17 @@ def scene_private(d, t):  # 149.4 - 173.4
                   fill=color)
         n = int(round(val * p))
         text(d, (1530, y + 42), f"{n}/12", 64, color, True, anchor="lm")
-    text(d, (960, 850), "right lesson recalled 12/12 amid 20 distractor lessons",
+    text(d, (960, 820), "right lesson recalled 12/12 amid 20 distractor lessons",
          44, CYAN, True, anchor="mm", alpha=ease(seg(t, t0 + 18, t0 + 19.2)))
-    text(d, (960, 940),
+    text(d, (960, 888),
          "expanded to 24 conventions: 3/24 off -> 19/24 on+gate (repo)",
          38, CYAN, True, anchor="mm", alpha=ease(seg(t, t0 + 20, t0 + 21.2)))
-    text(d, (960, 1000),
+    text(d, (960, 948),
+         "model-extracted lessons only 3/12 (fix attempt 1/12) — extraction is the bottleneck",
+         34, AMBER, anchor="mm", alpha=ease(seg(t, t0 + 20.6, t0 + 21.8)))
+    text(d, (960, 1008),
          "pre-registered protocol · single run · caveats in README",
-         32, MUT, anchor="mm", alpha=ease(seg(t, t0 + 20.6, t0 + 21.8)))
+         30, MUT, anchor="mm", alpha=ease(seg(t, t0 + 21.2, t0 + 22.4)))
 
 SCENES = [(19.6, scene_hook), (45.9, scene_failure), (76.7, scene_transfer),
           (117.4, scene_metrics), (149.4, scene_arch),

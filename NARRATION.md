@@ -4,9 +4,11 @@
 > (3:12); its actual spoken text is `demo.srt`, which differs from
 > this draft (the film adds the first private-convention run, 9/12,
 > and predates extraction v2/v3: extracted 3/12, v3 fix attempt
-> 1/12). The film's "all twenty lessons recall-verified" line is
-> also looser than the precise claim: 15 lessons recall-verified
-> across seed rounds (3+4+8, latest 8/8). `check_narration.py`
+> 1/12). The film was re-cut 2026-12-25 with the same audio, so
+> on-screen text now shows the precise claim (15 lessons
+> recall-verified across seed rounds 3+4+8, latest 8/8) plus the
+> extraction negative, while the spoken "all twenty lessons
+> recall-verified" line remains looser. `check_narration.py`
 > still validates this draft's timing only.
 
 Spoken text validated by `python3 check_narration.py`: speech at a
