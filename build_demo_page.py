@@ -153,6 +153,10 @@ def build(report: dict) -> str:
 <p class="tagline">One agent's failure becomes every agent's advantage.
 Three agents — Solver, Reviewer, Coach — share one Meko datapack, so a
 mistake made once is never repeated.</p>
+<p><a href="https://github.com/114514xzx/upsolve-memory">Source repo</a>
+&middot; <a href="demo.mp4">Demo video (3:12)</a>
+&middot; <a href="PRESENTATION.pdf">Presentation (PDF)</a>
+&middot; <a href="https://github.com/114514xzx/upsolve-memory/blob/main/README.md">README: results &amp; limitations</a></p>
 
 <div class="cards">
   <div class="card"><div class="big">{bench['transfer_memory_off_pass_rate']:.0%} &rarr; {bench['transfer_memory_on_pass_rate']:.0%}</div>

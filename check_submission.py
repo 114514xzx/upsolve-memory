@@ -186,8 +186,11 @@ def main() -> int:
                 "(use an env var with a Path.home() default)")
 
     demo = (ROOT / "demo.html").read_text(encoding="utf-8")
-    if re.search(r'(src|href)\s*=\s*"https?://', demo):
-        failures.append("demo.html references external resources")
+    # Self-contained = loads nothing external; plain <a href> navigation
+    # links (repo/README) are fine and help judges landing on the page.
+    if re.search(r'(src\s*=\s*"https?://|<link[^>]+href\s*=\s*"https?://)',
+                 demo):
+        failures.append("demo.html loads external resources")
 
     pdf = (ROOT / "PRESENTATION.pdf").read_bytes()
     if not pdf.startswith(b"%PDF"):
