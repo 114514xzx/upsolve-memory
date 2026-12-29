@@ -12,7 +12,12 @@ Verifies, with zero network / Cloud calls:
      /home/hatch paths in publishable files (.py/.md/.html/.json/.srt);
   5. demo.html is self-contained (no external resources);
   6. live repo/demo/video links present in SUBMISSION_FORM;
-  7. narration timing still fits the <5:00 window.
+  7. narration timing still fits the <5:00 window;
+  8. judge navigation: demo.html links back to repo / video /
+     presentation / README, its relative targets exist in the repo
+     (so the GitHub Pages copies resolve), the canonical URLs agree
+     across README / SUBMISSION_FORM / demo.html, and the mistyped
+     handle xzx114514 appears in no judge-facing doc.
 
 Exit code 0 = ready except for the human-gated final HackerEarth
 submit, which this script deliberately does not perform.
@@ -209,6 +214,28 @@ def main() -> int:
         if link not in form:
             failures.append(f"SUBMISSION_FORM.md missing live link: {link}")
 
+    # Judge navigation from the hosted demo page: every nav anchor must
+    # be present, relative targets must exist beside demo.html (Pages
+    # serves them from the same repo root), and no judge-facing doc
+    # may carry the mistyped GitHub handle.
+    repo_url = "https://github.com/114514xzx/upsolve-memory"
+    for anchor in [f'href="{repo_url}"', 'href="demo.mp4"',
+                   'href="PRESENTATION.pdf"',
+                   f'href="{repo_url}/blob/main/README.md"']:
+        if anchor not in demo:
+            failures.append(f"demo.html missing judge nav link: {anchor}")
+    for target in ["demo.mp4", "PRESENTATION.pdf"]:
+        if not (ROOT / target).is_file():
+            failures.append(f"demo.html nav target missing in repo: {target}")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for link in [repo_url,
+                 "https://114514xzx.github.io/upsolve-memory/demo.html"]:
+        if link not in readme:
+            failures.append(f"README.md missing canonical link: {link}")
+    for doc in NUMBER_DOCS + ["demo.html"]:
+        if "xzx114514" in (ROOT / doc).read_text(encoding="utf-8"):
+            failures.append(f"{doc}: mistyped handle xzx114514 present")
+
     if failures:
         print("NOT READY:")
         for f in failures:
@@ -219,7 +246,8 @@ def main() -> int:
           f"~{round(bench['mean_full_context_tokens'])} tokens, {len(REQUIRED)} artifacts "
           "present, real-model numbers (incl. negative v3) in docs+demo, "
           "test count matches, no secrets/stale claims/hardcoded paths, "
-          "demo self-contained, live links present, narration fits <5:00.")
+          "demo self-contained, live links + judge nav present, "
+          "narration fits <5:00.")
     print("Still human-gated: fill + confirm HackerEarth form "
           "(internal target 2027-01-16 evening Beijing).")
     return 0
