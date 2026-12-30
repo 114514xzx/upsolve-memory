@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Generate SRT subtitles for the demo video from NARRATION.md.
 
-Segment windows in NARRATION.md sum to the 5:00 budget; the assembled
-v2 video is 168.4s, so cue times scale proportionally.  Each segment's
-sentences become cues spread evenly across its scaled window.
+Segment windows in NARRATION.md sum to the 5:00 budget; cue times
+scale proportionally to the assembled video.  With no argument the
+duration is read from demo.mp4's mvhd box, so the last cue cannot
+overrun the film.  Each segment's sentences become cues spread evenly
+across its scaled window.
 Usage: python3 make_subtitles.py [video_seconds] > demo.srt
 """
 from __future__ import annotations
 
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -36,7 +39,21 @@ def _ts(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def build_srt(video_seconds: float = 168.4) -> str:
+def mp4_seconds(path: Path = HERE / "demo.mp4") -> float:
+    data = path.read_bytes()
+    i = data.find(b"mvhd")
+    if i < 0:
+        raise ValueError(f"{path} has no mvhd box")
+    if data[i + 4] == 1:  # version 1: 64-bit times
+        timescale, duration = struct.unpack(">IQ", data[i + 24:i + 36])
+    else:
+        timescale, duration = struct.unpack(">II", data[i + 16:i + 24])
+    return duration / timescale
+
+
+def build_srt(video_seconds: float | None = None) -> str:
+    if video_seconds is None:
+        video_seconds = mp4_seconds()
     segments = parse_segments()
     budget = segments[-1][1]
     scale = video_seconds / budget
@@ -55,5 +72,5 @@ def build_srt(video_seconds: float = 168.4) -> str:
 
 
 if __name__ == "__main__":
-    secs = float(sys.argv[1]) if len(sys.argv) > 1 else 168.4
+    secs = float(sys.argv[1]) if len(sys.argv) > 1 else None
     print(build_srt(secs))

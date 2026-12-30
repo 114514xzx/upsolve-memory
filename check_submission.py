@@ -17,7 +17,10 @@ Verifies, with zero network / Cloud calls:
      presentation / README, its relative targets exist in the repo
      (so the GitHub Pages copies resolve), the canonical URLs agree
      across README / SUBMISSION_FORM / demo.html, and the mistyped
-     handle xzx114514 appears in no judge-facing doc.
+     handle xzx114514 appears in no judge-facing doc;
+  9. binary deliverables are intact, not just present: demo.mp4
+     parses (mvhd) and runs <5:00, PRESENTATION.pdf has 11 pages,
+     and demo.srt cues are monotonic and end within the video.
 
 Exit code 0 = ready except for the human-gated final HackerEarth
 submit, which this script deliberately does not perform.
@@ -26,6 +29,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -200,6 +204,47 @@ def main() -> int:
     pdf = (ROOT / "PRESENTATION.pdf").read_bytes()
     if not pdf.startswith(b"%PDF"):
         failures.append("PRESENTATION.pdf is not a PDF")
+    n_pages = len(re.findall(rb"/Type\s*/Page(?![s])", pdf))
+    if n_pages != 11:
+        failures.append(
+            f"PRESENTATION.pdf page count {n_pages} != 11 (truncated?)")
+
+    # Binary deliverables: parse the mp4 mvhd box for the real
+    # duration (stdlib only, no ffprobe on a judge's machine) and
+    # keep the subtitles inside it.
+    video_seconds = None
+    mp4 = (ROOT / "demo.mp4").read_bytes()
+    i = mp4.find(b"mvhd")
+    if i < 0:
+        failures.append("demo.mp4 has no mvhd box (corrupt/truncated?)")
+    else:
+        try:
+            if mp4[i + 4] == 1:  # version 1: 64-bit times
+                timescale, duration = struct.unpack(
+                    ">IQ", mp4[i + 24:i + 36])
+            else:
+                timescale, duration = struct.unpack(
+                    ">II", mp4[i + 16:i + 24])
+            video_seconds = duration / timescale
+        except Exception as e:
+            failures.append(f"demo.mp4 mvhd parse failed: {e}")
+    if video_seconds is not None:
+        if not 60 < video_seconds < 300:
+            failures.append(
+                f"demo.mp4 duration {video_seconds:.1f}s outside "
+                "the 1:00-5:00 window")
+        srt = (ROOT / "demo.srt").read_text(encoding="utf-8")
+        ends = [int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000
+                for h, m, s, ms in re.findall(
+                    r"--> (\d+):(\d+):(\d+),(\d+)", srt)]
+        if not ends:
+            failures.append("demo.srt has no cues")
+        elif ends != sorted(ends):
+            failures.append("demo.srt cue end times not monotonic")
+        elif ends[-1] > video_seconds + 0.05:
+            failures.append(
+                f"demo.srt last cue ends {ends[-1]:.2f}s, after the "
+                f"video ends ({video_seconds:.2f}s)")
 
     narration = subprocess.run(
         [sys.executable, "check_narration.py"], cwd=ROOT,
@@ -247,7 +292,8 @@ def main() -> int:
           "present, real-model numbers (incl. negative v3) in docs+demo, "
           "test count matches, no secrets/stale claims/hardcoded paths, "
           "demo self-contained, live links + judge nav present, "
-          "narration fits <5:00.")
+          "narration fits <5:00, video/PDF/subtitles intact "
+          f"({video_seconds:.1f}s video, 11-page PDF).")
     print("Still human-gated: fill + confirm HackerEarth form "
           "(internal target 2027-01-16 evening Beijing).")
     return 0
