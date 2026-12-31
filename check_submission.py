@@ -20,7 +20,9 @@ Verifies, with zero network / Cloud calls:
      handle xzx114514 appears in no judge-facing doc;
   9. binary deliverables are intact, not just present: demo.mp4
      parses (mvhd) and runs <5:00, PRESENTATION.pdf has 11 pages,
-     and demo.srt cues are monotonic and end within the video.
+     and demo.srt cues are monotonic and end within the video;
+ 10. build_presentation.py (the PDF's source) carries the headline
+     numbers, so a rebuilt deck cannot silently drift from the docs.
 
 Exit code 0 = ready except for the human-gated final HackerEarth
 submit, which this script deliberately does not perform.
@@ -48,7 +50,7 @@ REQUIRED = [
     "private_eval_v2_results.json", "private_eval_v3_results.json",
     "run_private_eval_v3_nebius.py", "CF_CASE_STUDY.md",
     "cloud_evidence.json", "build_demo_page.py",
-    "build_presentation.py",
+    "build_presentation.py", "build_demo_video.py", "make_subtitles.py",
 ]
 NUMBER_DOCS = ["README.md", "SUBMISSION.md", "PRESENTATION.md",
                "SUBMISSION_FORM.md"]
@@ -255,7 +257,8 @@ def main() -> int:
     form = (ROOT / "SUBMISSION_FORM.md").read_text(encoding="utf-8")
     for link in ["https://github.com/114514xzx/upsolve-memory",
                  "https://114514xzx.github.io/upsolve-memory/demo.html",
-                 "demo.mp4"]:
+                 "https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4",
+                 "https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf"]:
         if link not in form:
             failures.append(f"SUBMISSION_FORM.md missing live link: {link}")
 
@@ -280,6 +283,15 @@ def main() -> int:
     for doc in NUMBER_DOCS + ["demo.html"]:
         if "xzx114514" in (ROOT / doc).read_text(encoding="utf-8"):
             failures.append(f"{doc}: mistyped handle xzx114514 present")
+
+    # PDF source numbers: PRESENTATION.pdf is built from
+    # build_presentation.py, so its headline strings must match docs.
+    builder = (ROOT / "build_presentation.py").read_text(encoding="utf-8")
+    for needle in ["0/20", "20/20", "17/20", "3/24", "19/24",
+                   "3/12", "1/12", "44 tests"]:
+        if needle not in builder:
+            failures.append(
+                f"build_presentation.py missing headline number: {needle}")
 
     if failures:
         print("NOT READY:")

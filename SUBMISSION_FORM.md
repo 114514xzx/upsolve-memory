@@ -120,7 +120,7 @@ README).
 
 ## Tech stack / tags
 
-Python (stdlib only), Meko MCP (Meko Cloud free tier), multi-agent,
+Python (core stdlib only; artifact builders use matplotlib/Pillow/ffmpeg), Meko MCP (Meko Cloud free tier), multi-agent,
 shared memory, competitive programming, MCP client. Any model can sit
 on top; no paid model is required to run the demo.
 
@@ -129,7 +129,7 @@ on top; no paid model is required to run the demo.
 - Public repo: https://github.com/114514xzx/upsolve-memory
 - Demo Link: https://114514xzx.github.io/upsolve-memory/demo.html
 - Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (3:12, animated; subtitles `demo.srt`)
-- Presentation: `PRESENTATION.pdf` (11 slides, in repo)
+- Presentation: https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf (11 slides)
 
 ## Setup (for judges)
 

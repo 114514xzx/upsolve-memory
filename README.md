@@ -265,8 +265,9 @@ python3 cloud_seed.py --force --execute  # re-seed (guarded; all 20 already in C
 mirrors the Meko MCP tools; `upsolve_memory/meko_store.py` is the real
 Cloud backend with the same interface, so agent logic does not change
 between local and Cloud runs. Every Cloud call is counted
-(`call_counts`); nothing retries silently, because free-tier quota does
-not renew.
+(`call_counts`); nothing retries silently, because the free-tier datapack count is a
+cumulative cap (monthly conversation/retrieval quotas do renew, the
+datapack cap does not).
 
 | Prototype | Meko |
 |---|---|
@@ -312,7 +313,10 @@ not renew.
 - `cloud_seed.py` — Cloud seed (KB upload + lessons + recall; 20/20 done)
 - `record_demo.py` — timed terminal segments for the submission video
 - `KB_CHECKLISTS.md` — uploadable knowledgebase document (20 checklists)
-- `PRESENTATION.md` — submission deck source (Marp, export to PDF)
+- `PRESENTATION.pdf` — submission deck (11 slides), built by
+  `build_presentation.py`; `PRESENTATION.md` is a content mirror of
+  the deck text (not a Marp export source — direct Marp export
+  overflows; rebuild the PDF with the builder)
 - `build_demo_page.py` / `demo.html` — static Demo Link page
 - `DEMO_SCRIPT.md` — <5-minute submission video outline
 - `SUBMISSION.md` — submission checklist and status
