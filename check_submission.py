@@ -258,7 +258,8 @@ def main() -> int:
     for link in ["https://github.com/114514xzx/upsolve-memory",
                  "https://114514xzx.github.io/upsolve-memory/demo.html",
                  "https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4",
-                 "https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf"]:
+                 "https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf",
+                 "https://github.com/114514xzx/upsolve-memory/blob/main/demo.srt"]:
         if link not in form:
             failures.append(f"SUBMISSION_FORM.md missing live link: {link}")
 

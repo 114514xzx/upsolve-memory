@@ -1,6 +1,6 @@
 # HackerEarth submission form — ready-to-paste draft
 
-Prepared 2026-12-22, updated 2026-12-24, **not submitted**. Repo/demo/video are live;
+Prepared 2026-12-22, updated 2027-01-01, **not submitted**. Repo/demo/video are live;
 final submit needs the
 user's confirmation (internal target: evening of 2027-01-16 Beijing).
 Run `python3 check_submission.py` before pasting — it verifies these
@@ -9,6 +9,9 @@ numbers still match a fresh benchmark run.
 ## Project title
 
 Upsolve Memory — one agent's failure becomes every agent's advantage
+
+Short-title fallback (if the field caps at 50/60 chars): **Upsolve
+Memory** — the tagline below carries the rest.
 
 ## Tagline (short description)
 
@@ -102,6 +105,38 @@ store or the real Meko Cloud backend, and a model-backed Solver can
 replace code choice. Built with AI assistance (Muse), as ContextCon
 explicitly allows any model / MCP client.
 
+## Description (short fallback, ~1,100 chars)
+
+Use only if the form field has a length cap the long version exceeds.
+
+Upsolve Memory is a competitive-programming review coach where three
+agents share one Meko datapack: Solver attempts problems and records
+decision traces, Reviewer turns each failure into a root-cause lesson
+and lifts it from private memory into shared collective memory with
+memory_promote, and Coach queues upsolve practice by weak tag. One
+agent's failure becomes every agent's advantage.
+
+The seed set covers 20 mistake families / 40 problems (interval
+endpoints, binary-search boundary, knapsack item reuse, BFS visited
+timing, Dijkstra stale entries, DSU root finding, floor division with
+negatives, and 13 more), each mapped to a real Codeforces problem.
+Controlled experiment: transfer 0/20 with memory off → 20/20 with
+memory on, recall precision 100%, retrieved slice ~145 estimated
+tokens vs ~1,718 for the full datapack (91.6% saved). All 20 lessons
+are promoted live on Meko Cloud's free tier (15 recall-verified across
+seed rounds 3+4+8); promoted lessons are recalled via
+knowledgebase_search, a platform behaviour we found and designed
+around.
+
+Honest real-model results: textbook pitfalls leave no headroom
+(LFM3-1.7B 17/20 memory-off vs 17/20 on), but private knowledge does —
+with 24 arbitrary club house conventions a model cannot guess,
+Qwen3-30B scored 3/24 memory-off → 19/24 memory-on with a relevance
+gate. Model-extracted lessons remain the bottleneck (3/12 transfer;
+a pre-registered extraction-fix attempt scored 1/12 — reported, not
+hidden). 44 tests, deterministic core runs locally with no key.
+Built with AI assistance (Muse), as ContextCon allows.
+
 ## How Meko / shared memory is used
 
 Conversations with reasoning traces (decision history), private
@@ -124,11 +159,17 @@ Python (core stdlib only; artifact builders use matplotlib/Pillow/ffmpeg), Meko 
 shared memory, competitive programming, MCP client. Any model can sit
 on top; no paid model is required to run the demo.
 
+## Theme / track
+
+Primary: **01 Coding agents and ADLC — One Memory, Every Coding
+Agent**. Secondary (if multi-select): 02 Never Solve It Twice,
+08 Token efficiency.
+
 ## Links
 
 - Public repo: https://github.com/114514xzx/upsolve-memory
 - Demo Link: https://114514xzx.github.io/upsolve-memory/demo.html
-- Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (3:12, animated; subtitles `demo.srt`)
+- Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (3:12, animated; subtitles https://github.com/114514xzx/upsolve-memory/blob/main/demo.srt)
 - Presentation: https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf (11 slides)
 
 ## Setup (for judges)

@@ -9,7 +9,7 @@ and must stay disclosed in every submission artifact.
 
 ## Required pieces
 
-| Piece | Status 2026-12-26 | To do |
+| Piece | Status 2027-01-01 | To do |
 |---|---|---|
 | Demo video (<5 min) | **Done, in repo**: `demo.mp4` (3:12, animated, subtitles `demo.srt`). Re-cut 2026-12-25 (same narration audio): on-screen now carries the precise recall claim (15 recall-verified, rounds 3+4+8), the expanded 3/24 → 19/24 line, and the extraction negative (3/12, fix attempt 1/12). One spoken line still says all 20 lessons recall-verified — looser than the precise claim shown on screen and in README | Pushed to the public repo and verified online 2026-12-25; `DEMO_SCRIPT.md`/`NARRATION.md` marked superseded, `demo.srt` is what the film says. Re-synthesize narration only if the original TTS voice is available |
 | Presentation | **PDF exported** (`PRESENTATION.pdf`, 11 slides 16:9, built by `build_presentation.py`; updated 2026-12-24 with extraction v3 negative result, all 11 slides visually checked after export) | Re-export + check every slide if numbers move again |
@@ -72,6 +72,10 @@ and must stay disclosed in every submission artifact.
    + `python3 check_submission.py` READY, verify repo/demo links
    logged-out, re-check every presentation slide after any
    re-export.
-3. Fill HackerEarth submission from `SUBMISSION_FORM.md`; user
+3. User personally corrects the GitHub username on the HackerEarth
+   profile page to `114514xzx` before submitting (the signup form
+   carried a transposed handle; judges following the profile link
+   would otherwise land nowhere).
+4. Fill HackerEarth submission from `SUBMISSION_FORM.md`; user
    confirms; submit by internal target 2027-01-16 evening Beijing
    time. No early submission.
