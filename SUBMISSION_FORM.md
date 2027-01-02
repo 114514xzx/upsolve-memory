@@ -19,6 +19,9 @@ A competitive-programming review coach where Solver, Reviewer and
 Coach agents share one Meko datapack: failures become promoted shared
 lessons, so the team never solves the same mistake twice.
 
+Short tagline fallback (120 chars, if the field caps at 140/160):
+Three agents share one Meko datapack: failures become promoted lessons, so the team never solves the same mistake twice.
+
 ## Description (long)
 
 Competitive programmers have a routine for not repeating mistakes:
@@ -137,6 +140,31 @@ a pre-registered extraction-fix attempt scored 1/12 — reported, not
 hidden). 44 tests, deterministic core runs locally with no key.
 Built with AI assistance (Muse), as ContextCon allows.
 
+## Challenges we ran into
+
+- Promoted lessons vanished from memory_search: memory_promote moves
+  a lesson out of the private mem0 store into the datapack knowledge
+  base, so recall must go through knowledgebase_search with an
+  explicit datapack_id. We found this by live probing and designed
+  around it (preload fallback included).
+- Textbook pitfalls leave no measurable headroom for strong models
+  (LFM3-1.7B 17/20 vs 17/20; Qwen3-30B hard set 15/16 off vs 14/16
+  ungated on). We added a relevance gate (back to 15/16, no gain
+  claimed) and measured where memory does pay: private conventions
+  a model cannot guess (3/24 → 19/24 on+gate).
+- Lesson quality is the bottleneck: model-extracted lessons transfer
+  only 3/12, and a pre-registered extraction-fix attempt scored
+  1/12. Both negative results are reported, not hidden.
+
+## What's next
+
+- Better lesson extraction (contrastive verdicts, human-in-the-loop
+  review before promote) — the measured bottleneck.
+- Larger, real upsolve sets from Codeforces submissions instead of
+  seed families (all 20 families already map to real CF problems).
+- Live self-learning status checks against Meko Cloud
+  (project_stats / selflearning_*), currently local-mirrored.
+
 ## How Meko / shared memory is used
 
 Conversations with reasoning traces (decision history), private
@@ -170,6 +198,7 @@ Agent**. Secondary (if multi-select): 02 Never Solve It Twice,
 - Public repo: https://github.com/114514xzx/upsolve-memory
 - Demo Link: https://114514xzx.github.io/upsolve-memory/demo.html
 - Demo video (<5:00): https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4 (3:12, animated; subtitles https://github.com/114514xzx/upsolve-memory/blob/main/demo.srt)
+  - Raw direct-link fallback (paste one or the other, not both): https://raw.githubusercontent.com/114514xzx/upsolve-memory/main/demo.mp4
 - Presentation: https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf (11 slides)
 
 ## Setup (for judges)

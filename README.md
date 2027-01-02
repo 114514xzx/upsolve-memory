@@ -52,7 +52,7 @@ recorded `*_results.json` files are the evidence for the numbers
 below; re-running spends provider quota and, per the
 pre-registrations, results are not re-rolled to chase a number.
 
-## Results so far (2026-12-24)
+## Results (measured 2026-12-21 to 2026-12-24)
 
 20 mistake families / 40 seed problems (interval endpoints, binary-search
 boundary, prefix-sum off-by-one, DP base case, knapsack item reuse,

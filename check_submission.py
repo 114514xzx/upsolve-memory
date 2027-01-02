@@ -22,7 +22,9 @@ Verifies, with zero network / Cloud calls:
      parses (mvhd) and runs <5:00, PRESENTATION.pdf has 11 pages,
      and demo.srt cues are monotonic and end within the video;
  10. build_presentation.py (the PDF's source) carries the headline
-     numbers, so a rebuilt deck cannot silently drift from the docs.
+     numbers, so a rebuilt deck cannot silently drift from the docs;
+ 11. the short-tagline fallback in SUBMISSION_FORM stays <=140 chars,
+     so a capped form field cannot truncate it at paste time.
 
 Exit code 0 = ready except for the human-gated final HackerEarth
 submit, which this script deliberately does not perform.
@@ -259,9 +261,19 @@ def main() -> int:
                  "https://114514xzx.github.io/upsolve-memory/demo.html",
                  "https://github.com/114514xzx/upsolve-memory/blob/main/demo.mp4",
                  "https://github.com/114514xzx/upsolve-memory/blob/main/PRESENTATION.pdf",
-                 "https://github.com/114514xzx/upsolve-memory/blob/main/demo.srt"]:
+                 "https://github.com/114514xzx/upsolve-memory/blob/main/demo.srt",
+                 "https://raw.githubusercontent.com/114514xzx/upsolve-memory/main/demo.mp4"]:
         if link not in form:
             failures.append(f"SUBMISSION_FORM.md missing live link: {link}")
+
+    # Short-tagline fallback must fit a 140-char capped field.
+    m = re.search(r"Short tagline fallback[^\n]*\n(.+)", form)
+    if not m:
+        failures.append("SUBMISSION_FORM.md missing short tagline fallback")
+    elif len(m.group(1).strip()) > 140:
+        failures.append(
+            f"short tagline fallback is {len(m.group(1).strip())} chars "
+            "(>140 cap)")
 
     # Judge navigation from the hosted demo page: every nav anchor must
     # be present, relative targets must exist beside demo.html (Pages
